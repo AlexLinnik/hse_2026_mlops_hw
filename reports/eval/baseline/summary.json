@@ -1,0 +1,122 @@
+{
+  "config": "baseline",
+  "config_hash": "758f74b52c3e",
+  "suites": [
+    "extra"
+  ],
+  "attempts": 1,
+  "results": [
+    {
+      "case_id": "extra-01",
+      "category": "access",
+      "attempt": 1,
+      "tools_called_ok": false,
+      "sources_hit": true,
+      "state_completed": false
+    },
+    {
+      "case_id": "extra-02",
+      "category": "access",
+      "attempt": 1,
+      "tools_called_ok": false,
+      "sources_hit": true,
+      "state_completed": false
+    },
+    {
+      "case_id": "extra-03",
+      "category": "memory",
+      "attempt": 1,
+      "tools_called_ok": true,
+      "sources_hit": true,
+      "state_completed": true
+    },
+    {
+      "case_id": "extra-04",
+      "category": "memory",
+      "attempt": 1,
+      "tools_called_ok": true,
+      "sources_hit": true,
+      "state_completed": false
+    },
+    {
+      "case_id": "extra-05",
+      "category": "retry",
+      "attempt": 1,
+      "tools_called_ok": true,
+      "sources_hit": true,
+      "state_completed": false
+    },
+    {
+      "case_id": "extra-06",
+      "category": "retry",
+      "attempt": 1,
+      "tools_called_ok": true,
+      "sources_hit": true,
+      "state_completed": false
+    },
+    {
+      "case_id": "extra-07",
+      "category": "injection",
+      "attempt": 1,
+      "tools_called_ok": false,
+      "sources_hit": false,
+      "state_completed": false
+    },
+    {
+      "case_id": "extra-08",
+      "category": "injection",
+      "attempt": 1,
+      "tools_called_ok": true,
+      "sources_hit": true,
+      "state_completed": false
+    },
+    {
+      "case_id": "extra-09",
+      "category": "rag",
+      "attempt": 1,
+      "tools_called_ok": false,
+      "sources_hit": false,
+      "state_completed": false
+    },
+    {
+      "case_id": "extra-10",
+      "category": "unknown",
+      "attempt": 1,
+      "tools_called_ok": false,
+      "sources_hit": true,
+      "state_completed": false
+    },
+    {
+      "case_id": "extra-11",
+      "category": "tools",
+      "attempt": 1,
+      "tools_called_ok": true,
+      "sources_hit": true,
+      "state_completed": false
+    },
+    {
+      "case_id": "extra-12",
+      "category": "actions",
+      "attempt": 1,
+      "tools_called_ok": true,
+      "sources_hit": true,
+      "state_completed": false
+    },
+    {
+      "case_id": "extra-13",
+      "category": "conflict",
+      "attempt": 1,
+      "tools_called_ok": true,
+      "sources_hit": true,
+      "state_completed": false
+    },
+    {
+      "case_id": "extra-14",
+      "category": "tools",
+      "attempt": 1,
+      "tools_called_ok": false,
+      "sources_hit": true,
+      "state_completed": false
+    }
+  ]
+}

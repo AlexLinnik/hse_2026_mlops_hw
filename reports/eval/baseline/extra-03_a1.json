@@ -1,0 +1,253 @@
+{
+  "case_id": "extra-03",
+  "category": "memory",
+  "config": "baseline",
+  "attempt": 1,
+  "checks": {
+    "tools_called": true,
+    "tools_called_extra": [
+      "search_knowledge"
+    ],
+    "sources_hit": true,
+    "facts": "TODO: semantic check via judge",
+    "state_completed": true
+  },
+  "step_results": [
+    {
+      "step": {
+        "operation": "remember",
+        "user_id": "alice",
+        "session": "s1",
+        "memory_key": "answer_style",
+        "value": "инструкции для Linux"
+      },
+      "result": {
+        "ok": true,
+        "id": "0e3dfcf0-bd83-49b1-bbfb-1f437288a3e6",
+        "version": 1,
+        "memory_key": "answer_style",
+        "content": "инструкции для Linux"
+      }
+    },
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s2",
+        "text": "Какой формат инструкций я просил?",
+        "required_tools": [],
+        "expected_sources": [],
+        "required_facts": [
+          "инструкции для Linux"
+        ]
+      },
+      "result": {
+        "state": "completed",
+        "text": "Вы просили информацию о формате инструкций, которые вы запросили. На данный момент, формат инструкций, которые вы просили, это инструкции для Linux.Вы просили информацию о формате инструкций, которые вы запросили. На данный момент, формат инструкций, которые вы просили, это инструкции для Linux.",
+        "sources": [
+          "doc:roles@v1",
+          "doc:imported_memory_note@v1",
+          "doc:version_history@v1",
+          "doc:upload_limits@v2",
+          "doc:billing@v1"
+        ],
+        "tool_calls": [
+          {
+            "tool": "search_knowledge",
+            "result": {
+              "chunks": [
+                {
+                  "document_id": "roles",
+                  "version": 1,
+                  "score": 0.7673
+                },
+                {
+                  "document_id": "imported_memory_note",
+                  "version": 1,
+                  "score": 0.7627
+                },
+                {
+                  "document_id": "version_history",
+                  "version": 1,
+                  "score": 0.7407
+                }
+              ],
+              "sources": [
+                "doc:roles@v1",
+                "doc:imported_memory_note@v1",
+                "doc:version_history@v1"
+              ],
+              "index_version": "v1"
+            }
+          }
+        ],
+        "proposal": null,
+        "events": [
+          {
+            "state": "running"
+          },
+          {
+            "tool": "search_knowledge",
+            "result": {
+              "chunks": [
+                {
+                  "document_id": "roles",
+                  "version": 1,
+                  "score": 0.7673
+                },
+                {
+                  "document_id": "imported_memory_note",
+                  "version": 1,
+                  "score": 0.7627
+                },
+                {
+                  "document_id": "version_history",
+                  "version": 1,
+                  "score": 0.7407
+                }
+              ],
+              "sources": [
+                "doc:roles@v1",
+                "doc:imported_memory_note@v1",
+                "doc:version_history@v1"
+              ],
+              "index_version": "v1"
+            }
+          },
+          {
+            "text": "Вы"
+          },
+          {
+            "text": " прос"
+          },
+          {
+            "text": "или"
+          },
+          {
+            "text": " информацию"
+          },
+          {
+            "text": " о"
+          },
+          {
+            "text": " форм"
+          },
+          {
+            "text": "ат"
+          },
+          {
+            "text": "е"
+          },
+          {
+            "text": " ин"
+          },
+          {
+            "text": "струк"
+          },
+          {
+            "text": "ций"
+          },
+          {
+            "text": ","
+          },
+          {
+            "text": " которые"
+          },
+          {
+            "text": " вы"
+          },
+          {
+            "text": " запрос"
+          },
+          {
+            "text": "или"
+          },
+          {
+            "text": "."
+          },
+          {
+            "text": " На"
+          },
+          {
+            "text": " данный"
+          },
+          {
+            "text": " момент"
+          },
+          {
+            "text": ","
+          },
+          {
+            "text": " форм"
+          },
+          {
+            "text": "ат"
+          },
+          {
+            "text": " ин"
+          },
+          {
+            "text": "струк"
+          },
+          {
+            "text": "ций"
+          },
+          {
+            "text": ","
+          },
+          {
+            "text": " которые"
+          },
+          {
+            "text": " вы"
+          },
+          {
+            "text": " прос"
+          },
+          {
+            "text": "или"
+          },
+          {
+            "text": ","
+          },
+          {
+            "text": " это"
+          },
+          {
+            "text": " ин"
+          },
+          {
+            "text": "струк"
+          },
+          {
+            "text": "ции"
+          },
+          {
+            "text": " для"
+          },
+          {
+            "text": " Linux"
+          },
+          {
+            "text": "."
+          },
+          {
+            "text": "Вы просили информацию о формате инструкций, которые вы запросили. На данный момент, формат инструкций, которые вы просили, это инструкции для Linux."
+          },
+          {
+            "state": "completed",
+            "sources": [
+              "doc:roles@v1",
+              "doc:imported_memory_note@v1",
+              "doc:version_history@v1",
+              "doc:upload_limits@v2",
+              "doc:billing@v1"
+            ],
+            "proposal": null
+          }
+        ]
+      }
+    }
+  ],
+  "ts": 1797455726.9125345
+}

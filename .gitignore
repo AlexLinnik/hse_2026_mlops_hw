@@ -1,0 +1,7 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+reports/traces/*.json
+reports/eval/*.json
+reports/load/*.json

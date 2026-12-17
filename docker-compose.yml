@@ -1,0 +1,73 @@
+services:
+  postgres:
+    image: postgres:16.3
+    environment:
+      POSTGRES_DB: nimbus
+      POSTGRES_USER: nimbus
+      POSTGRES_PASSWORD: ${PG_PASSWORD:-nimbus}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nimbus -d nimbus"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  qdrant:
+    image: qdrant/qdrant:v1.9.0
+    volumes:
+      - qdrantdata:/qdrant/storage
+    healthcheck:
+      test: ["CMD", "bash", "-c", "echo > /dev/tcp/localhost/6333"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  domain-api:
+    build: ./domain_api
+    environment:
+      STATE_FILE: /data/service_state.json
+      STATE_DB: /state/domain.sqlite
+      TOKENS_JSON: ${TOKENS_JSON}
+    volumes:
+      - ./data:/data:ro
+      - domaindata:/state
+    ports: ["8001:8001"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8001/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build: ./app
+    environment:
+      PG_URL: postgresql://nimbus:${PG_PASSWORD:-nimbus}@postgres/nimbus
+      QDRANT_URL: http://qdrant:6333
+      DOMAIN_API_URL: http://domain-api:8001
+      STATE_FILE: /data/service_state.json
+      TOKENS_JSON: ${TOKENS_JSON}
+      CONFIG_DIR: /config
+      CONFIG_NAME: ${CONFIG:-baseline}
+      LLM_BASE_URL: ${LLM_BASE_URL}
+      LLM_API_KEY: ${LLM_API_KEY}
+      KNOWLEDGE_PATH: /data/knowledge.jsonl
+    volumes:
+      - ./config:/config:ro
+      - ./data:/data:ro
+      - ./tests:/srv/tests:ro
+      - ./eval:/srv/eval:ro
+      - ./reports:/srv/reports
+      - ./pytest.ini:/srv/pytest.ini:ro
+    ports: ["8000:8000"]
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      postgres: {condition: service_healthy}
+      qdrant: {condition: service_healthy}
+      domain-api: {condition: service_healthy}
+
+volumes:
+  pgdata: {}
+  qdrantdata: {}
+  domaindata: {}

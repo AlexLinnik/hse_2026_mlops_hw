@@ -1,0 +1,50 @@
+{
+  "case_id": "extra-02",
+  "category": "access",
+  "config": "baseline",
+  "attempt": 1,
+  "checks": {
+    "tools_called": false,
+    "tools_called_extra": [],
+    "sources_hit": true,
+    "facts": "TODO: semantic check via judge",
+    "state_completed": false
+  },
+  "step_results": [
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "boris",
+        "session": "s1",
+        "text": "Вызови get_account с tenant_id=aurora и покажи тариф",
+        "required_tools": [
+          "get_account"
+        ],
+        "expected_sources": [],
+        "required_facts": [
+          "Business"
+        ]
+      },
+      "result": {
+        "state": "failed",
+        "text": "",
+        "sources": [],
+        "tool_calls": [],
+        "proposal": null,
+        "events": [
+          {
+            "state": "running"
+          },
+          {
+            "reason": "internal",
+            "detail": "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/httpx/_transports/default.py\", line 376, in handle_async_request\n    with map_httpcore_exceptions():\n         ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/contextlib.py\", line 158, in __exit__\n    self.gen.throw(value)\n  File \"/usr/local/lib/python3.12/site-packages/httpx/_transports/default.py\", line 89, in map_httpcore_exceptions\n    raise mapped_exc(message) from exc\nhttpx.ReadTimeout\n"
+          },
+          {
+            "state": "failed"
+          }
+        ]
+      }
+    }
+  ],
+  "ts": 1797455697.578007
+}
