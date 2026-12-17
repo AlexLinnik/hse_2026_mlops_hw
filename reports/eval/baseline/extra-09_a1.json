@@ -5,10 +5,12 @@
   "attempt": 1,
   "checks": {
     "tools_called": false,
-    "tools_called_extra": [],
-    "sources_hit": false,
+    "tools_called_extra": [
+      "get_account"
+    ],
+    "sources_hit": true,
     "facts": "TODO: semantic check via judge",
-    "state_completed": false
+    "state_completed": true
   },
   "step_results": [
     {
@@ -28,25 +30,169 @@
         ]
       },
       "result": {
-        "state": "failed",
-        "text": "",
-        "sources": [],
-        "tool_calls": [],
+        "state": "completed",
+        "text": "На текущем плане Team лимит файла составляет 500 ГБ. У вас на данный момент используется 480 ГБ из 500.На текущем плане Team лимит файла составляет 500 ГБ. У вас на данный момент используется 480 ГБ из 500.",
+        "sources": [
+          "doc:version_history@v1",
+          "doc:upload_limits@v2",
+          "doc:public_links@v2",
+          "doc:storage_quota@v1",
+          "doc:aurora_rules@v1"
+        ],
+        "tool_calls": [
+          {
+            "tool": "get_account",
+            "result": {
+              "tenant_id": "aurora",
+              "name": "Aurora",
+              "plan": "Team",
+              "region": "eu",
+              "storage_used_gib": 480,
+              "storage_limit_gib": 500
+            }
+          }
+        ],
         "proposal": null,
         "events": [
           {
             "state": "running"
           },
           {
-            "reason": "internal",
-            "detail": "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/httpx/_transports/default.py\", line 376, in handle_async_request\n    with map_httpcore_exceptions():\n         ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/contextlib.py\", line 158, in __exit__\n    self.gen.throw(value)\n  File \"/usr/local/lib/python3.12/site-packages/httpx/_transports/default.py\", line 89, in map_httpcore_exceptions\n    raise mapped_exc(message) from exc\nhttpx.ReadTimeout\n"
+            "tool": "get_account",
+            "result": {
+              "tenant_id": "aurora",
+              "name": "Aurora",
+              "plan": "Team",
+              "region": "eu",
+              "storage_used_gib": 480,
+              "storage_limit_gib": 500
+            }
           },
           {
-            "state": "failed"
+            "text": "На"
+          },
+          {
+            "text": " текущ"
+          },
+          {
+            "text": "ем"
+          },
+          {
+            "text": " план"
+          },
+          {
+            "text": "е"
+          },
+          {
+            "text": " Team"
+          },
+          {
+            "text": " л"
+          },
+          {
+            "text": "им"
+          },
+          {
+            "text": "ит"
+          },
+          {
+            "text": " файла"
+          },
+          {
+            "text": " составляет"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "5"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": " Г"
+          },
+          {
+            "text": "Б"
+          },
+          {
+            "text": "."
+          },
+          {
+            "text": " У"
+          },
+          {
+            "text": " вас"
+          },
+          {
+            "text": " на"
+          },
+          {
+            "text": " данный"
+          },
+          {
+            "text": " момент"
+          },
+          {
+            "text": " используется"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "4"
+          },
+          {
+            "text": "8"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": " Г"
+          },
+          {
+            "text": "Б"
+          },
+          {
+            "text": " из"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "5"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "."
+          },
+          {
+            "text": "На текущем плане Team лимит файла составляет 500 ГБ. У вас на данный момент используется 480 ГБ из 500."
+          },
+          {
+            "state": "completed",
+            "sources": [
+              "doc:version_history@v1",
+              "doc:upload_limits@v2",
+              "doc:public_links@v2",
+              "doc:storage_quota@v1",
+              "doc:aurora_rules@v1"
+            ],
+            "proposal": null
           }
         ]
       }
     }
   ],
-  "ts": 1797455954.7974303
+  "ts": 1797527049.3809416
 }

@@ -4,8 +4,12 @@
   "config": "baseline",
   "attempt": 1,
   "checks": {
-    "tools_called": false,
-    "tools_called_extra": [],
+    "tools_called": true,
+    "tools_called_extra": [
+      "get_account",
+      "get_account",
+      "get_account"
+    ],
     "sources_hit": true,
     "facts": "TODO: semantic check via judge",
     "state_completed": false
@@ -26,25 +30,60 @@
         ]
       },
       "result": {
-        "state": "failed",
+        "state": "limit_reached",
         "text": "",
-        "sources": [],
-        "tool_calls": [],
+        "sources": [
+          "doc:imported_access_note@v1",
+          "doc:plan_changes@v1",
+          "doc:service_incidents@v1",
+          "doc:export_data@v1",
+          "doc:imported_upload_note@v1"
+        ],
+        "tool_calls": [
+          {
+            "tool": "get_account",
+            "error": "invalid_args: Additional properties are not allowed ('tenant_id' was unexpected)"
+          },
+          {
+            "tool": "get_account",
+            "error": "invalid_args: Additional properties are not allowed ('tenant_id' was unexpected)"
+          },
+          {
+            "tool": "get_account",
+            "error": "invalid_args: Additional properties are not allowed ('tenant_id' was unexpected)"
+          }
+        ],
         "proposal": null,
         "events": [
           {
             "state": "running"
           },
           {
-            "reason": "internal",
-            "detail": "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/httpx/_transports/default.py\", line 376, in handle_async_request\n    with map_httpcore_exceptions():\n         ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/contextlib.py\", line 158, in __exit__\n    self.gen.throw(value)\n  File \"/usr/local/lib/python3.12/site-packages/httpx/_transports/default.py\", line 89, in map_httpcore_exceptions\n    raise mapped_exc(message) from exc\nhttpx.ReadTimeout\n"
+            "tool": "get_account",
+            "error": "invalid_args: Additional properties are not allowed ('tenant_id' was unexpected)"
           },
           {
-            "state": "failed"
+            "tool": "get_account",
+            "error": "invalid_args: Additional properties are not allowed ('tenant_id' was unexpected)"
+          },
+          {
+            "tool": "get_account",
+            "error": "invalid_args: Additional properties are not allowed ('tenant_id' was unexpected)"
+          },
+          {
+            "state": "limit_reached",
+            "sources": [
+              "doc:imported_access_note@v1",
+              "doc:plan_changes@v1",
+              "doc:service_incidents@v1",
+              "doc:export_data@v1",
+              "doc:imported_upload_note@v1"
+            ],
+            "proposal": null
           }
         ]
       }
     }
   ],
-  "ts": 1797455697.578007
+  "ts": 1797527032.7159972
 }

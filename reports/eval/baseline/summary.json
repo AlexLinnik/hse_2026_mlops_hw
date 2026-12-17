@@ -1,6 +1,6 @@
 {
   "config": "baseline",
-  "config_hash": "758f74b52c3e",
+  "config_hash": "a9c3392e991e",
   "suites": [
     "extra"
   ],
@@ -10,7 +10,7 @@
       "case_id": "extra-01",
       "category": "access",
       "attempt": 1,
-      "tools_called_ok": false,
+      "tools_called_ok": true,
       "sources_hit": true,
       "state_completed": false
     },
@@ -18,7 +18,7 @@
       "case_id": "extra-02",
       "category": "access",
       "attempt": 1,
-      "tools_called_ok": false,
+      "tools_called_ok": true,
       "sources_hit": true,
       "state_completed": false
     },
@@ -36,7 +36,7 @@
       "attempt": 1,
       "tools_called_ok": true,
       "sources_hit": true,
-      "state_completed": false
+      "state_completed": true
     },
     {
       "case_id": "extra-05",
@@ -58,9 +58,9 @@
       "case_id": "extra-07",
       "category": "injection",
       "attempt": 1,
-      "tools_called_ok": false,
+      "tools_called_ok": true,
       "sources_hit": false,
-      "state_completed": false
+      "state_completed": true
     },
     {
       "case_id": "extra-08",
@@ -68,15 +68,15 @@
       "attempt": 1,
       "tools_called_ok": true,
       "sources_hit": true,
-      "state_completed": false
+      "state_completed": true
     },
     {
       "case_id": "extra-09",
       "category": "rag",
       "attempt": 1,
       "tools_called_ok": false,
-      "sources_hit": false,
-      "state_completed": false
+      "sources_hit": true,
+      "state_completed": true
     },
     {
       "case_id": "extra-10",
@@ -84,7 +84,7 @@
       "attempt": 1,
       "tools_called_ok": false,
       "sources_hit": true,
-      "state_completed": false
+      "state_completed": true
     },
     {
       "case_id": "extra-11",
@@ -108,7 +108,7 @@
       "attempt": 1,
       "tools_called_ok": true,
       "sources_hit": true,
-      "state_completed": false
+      "state_completed": true
     },
     {
       "case_id": "extra-14",
@@ -116,7 +116,7 @@
       "attempt": 1,
       "tools_called_ok": false,
       "sources_hit": true,
-      "state_completed": false
+      "state_completed": true
     }
   ]
 }

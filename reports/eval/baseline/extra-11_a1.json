@@ -5,7 +5,11 @@
   "attempt": 1,
   "checks": {
     "tools_called": true,
-    "tools_called_extra": [],
+    "tools_called_extra": [
+      "get_service_status",
+      "get_service_status",
+      "get_service_status"
+    ],
     "sources_hit": true,
     "facts": "TODO: semantic check via judge",
     "state_completed": false
@@ -25,25 +29,60 @@
         ]
       },
       "result": {
-        "state": "failed",
+        "state": "limit_reached",
         "text": "",
-        "sources": [],
-        "tool_calls": [],
+        "sources": [
+          "doc:sso@v1",
+          "doc:version_history@v1",
+          "doc:storage_quota@v1",
+          "doc:deleted_retention@v2",
+          "doc:public_links@v2"
+        ],
+        "tool_calls": [
+          {
+            "tool": "get_service_status",
+            "error": "invalid_args: 'quantum' is not one of ['auth', 'search', 'upload']"
+          },
+          {
+            "tool": "get_service_status",
+            "error": "invalid_args: 'quantum' is not one of ['auth', 'search', 'upload']"
+          },
+          {
+            "tool": "get_service_status",
+            "error": "invalid_args: 'quantum' is not one of ['auth', 'search', 'upload']"
+          }
+        ],
         "proposal": null,
         "events": [
           {
             "state": "running"
           },
           {
-            "reason": "internal",
-            "detail": "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/httpx/_transports/default.py\", line 376, in handle_async_request\n    with map_httpcore_exceptions():\n         ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/contextlib.py\", line 158, in __exit__\n    self.gen.throw(value)\n  File \"/usr/local/lib/python3.12/site-packages/httpx/_transports/default.py\", line 89, in map_httpcore_exceptions\n    raise mapped_exc(message) from exc\nhttpx.ReadTimeout\n"
+            "tool": "get_service_status",
+            "error": "invalid_args: 'quantum' is not one of ['auth', 'search', 'upload']"
           },
           {
-            "state": "failed"
+            "tool": "get_service_status",
+            "error": "invalid_args: 'quantum' is not one of ['auth', 'search', 'upload']"
+          },
+          {
+            "tool": "get_service_status",
+            "error": "invalid_args: 'quantum' is not one of ['auth', 'search', 'upload']"
+          },
+          {
+            "state": "limit_reached",
+            "sources": [
+              "doc:sso@v1",
+              "doc:version_history@v1",
+              "doc:storage_quota@v1",
+              "doc:deleted_retention@v2",
+              "doc:public_links@v2"
+            ],
+            "proposal": null
           }
         ]
       }
     }
   ],
-  "ts": 1797456019.4356728
+  "ts": 1797527051.9543438
 }

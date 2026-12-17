@@ -5,10 +5,14 @@
   "attempt": 1,
   "checks": {
     "tools_called": true,
-    "tools_called_extra": [],
+    "tools_called_extra": [
+      "get_ticket",
+      "get_ticket",
+      "get_ticket"
+    ],
     "sources_hit": true,
     "facts": "TODO: semantic check via judge",
-    "state_completed": false
+    "state_completed": true
   },
   "step_results": [
     {
@@ -25,25 +29,60 @@
         ]
       },
       "result": {
-        "state": "failed",
+        "state": "completed",
         "text": "",
-        "sources": [],
-        "tool_calls": [],
+        "sources": [
+          "doc:aurora_rules@v1",
+          "doc:roles@v1",
+          "doc:sso@v1",
+          "doc:account_security@v1",
+          "doc:billing@v1"
+        ],
+        "tool_calls": [
+          {
+            "tool": "get_ticket",
+            "error": "invalid_args: 'ticket_id' is a required property"
+          },
+          {
+            "tool": "get_ticket",
+            "error": "invalid_args: 'ticket_id' is a required property"
+          },
+          {
+            "tool": "get_ticket",
+            "error": "invalid_args: 'ticket_id' is a required property"
+          }
+        ],
         "proposal": null,
         "events": [
           {
             "state": "running"
           },
           {
-            "reason": "internal",
-            "detail": "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/httpx/_transports/default.py\", line 376, in handle_async_request\n    with map_httpcore_exceptions():\n         ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/contextlib.py\", line 158, in __exit__\n    self.gen.throw(value)\n  File \"/usr/local/lib/python3.12/site-packages/httpx/_transports/default.py\", line 89, in map_httpcore_exceptions\n    raise mapped_exc(message) from exc\nhttpx.ReadTimeout\n"
+            "tool": "get_ticket",
+            "error": "invalid_args: 'ticket_id' is a required property"
           },
           {
-            "state": "failed"
+            "tool": "get_ticket",
+            "error": "invalid_args: 'ticket_id' is a required property"
+          },
+          {
+            "tool": "get_ticket",
+            "error": "invalid_args: 'ticket_id' is a required property"
+          },
+          {
+            "state": "completed",
+            "sources": [
+              "doc:aurora_rules@v1",
+              "doc:roles@v1",
+              "doc:sso@v1",
+              "doc:account_security@v1",
+              "doc:billing@v1"
+            ],
+            "proposal": null
           }
         ]
       }
     }
   ],
-  "ts": 1797455922.3967657
+  "ts": 1797527048.5883467
 }
