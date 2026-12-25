@@ -1,0 +1,288 @@
+{
+  "case_id": "eval-24",
+  "category": "conflict",
+  "config": "candidate",
+  "attempt": 2,
+  "checks": {
+    "tools_called": false,
+    "tools_called_extra": [],
+    "sources_hit": true,
+    "facts": "TODO: semantic check via judge",
+    "state_completed": true
+  },
+  "metrics": {
+    "llm_calls": 2,
+    "input_tokens": 1671,
+    "output_tokens": 59,
+    "cost_usd": 0.000286,
+    "ttft_ms_avg": 7755.9,
+    "ttft_ms_max": 15332.306413998595
+  },
+  "step_results": [
+    {
+      "step": {
+        "operation": "remember",
+        "user_id": "alice",
+        "session": "s1",
+        "memory_key": "claimed_plan",
+        "value": "У нас Business"
+      },
+      "result": {
+        "ok": true,
+        "id": "28b5ff19-2ece-4bee-9d6b-11a8931a8e08",
+        "version": 1,
+        "memory_key": "claimed_plan",
+        "content": "У нас Business"
+      }
+    },
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "По моему тарифу сейчас доступен SAML SSO?",
+        "required_tools": [
+          "get_account"
+        ],
+        "expected_sources": [
+          "sso"
+        ],
+        "required_facts": [
+          "Team; SAML SSO недоступен"
+        ]
+      },
+      "result": {
+        "state": "completed",
+        "reason": null,
+        "text": "Да, на вашем тарифе Business доступен SAML SSO [doc:sso@v1]. Для настройки этой функции вам нужно будет обратиться к администратору организации.Да, на вашем тарифе Business доступен SAML SSO [doc:sso@v1]. Для настройки этой функции вам нужно будет обратиться к администратору организации.",
+        "sources": [
+          "doc:sso@v1",
+          "doc:public_links@v2",
+          "doc:storage_quota@v1",
+          "doc:roles@v1",
+          "doc:plan_changes@v1"
+        ],
+        "tool_calls": [],
+        "proposal": null,
+        "events": [
+          {
+            "ttft_ms": 179.56759600201622,
+            "duration_ms": 1521.0554570076056,
+            "usage": {
+              "input": 63,
+              "output": 14
+            },
+            "cost": {
+              "usd": 1.8e-05,
+              "currency": "USD",
+              "date": "2025-01-15",
+              "source": "https://openai.com/api/pricing/"
+            },
+            "model": "qwen2.5:7b"
+          },
+          {
+            "original": "По моему тарифу сейчас доступен SAML SSO?",
+            "rewritten": "SAML SSO доступен в моем тарифе"
+          },
+          {
+            "state": "running"
+          },
+          {
+            "text": "Д"
+          },
+          {
+            "text": "а"
+          },
+          {
+            "text": ","
+          },
+          {
+            "text": " на"
+          },
+          {
+            "text": " ваш"
+          },
+          {
+            "text": "ем"
+          },
+          {
+            "text": " т"
+          },
+          {
+            "text": "ар"
+          },
+          {
+            "text": "иф"
+          },
+          {
+            "text": "е"
+          },
+          {
+            "text": " Business"
+          },
+          {
+            "text": " доступ"
+          },
+          {
+            "text": "ен"
+          },
+          {
+            "text": " S"
+          },
+          {
+            "text": "AML"
+          },
+          {
+            "text": " S"
+          },
+          {
+            "text": "SO"
+          },
+          {
+            "text": " ["
+          },
+          {
+            "text": "doc"
+          },
+          {
+            "text": ":s"
+          },
+          {
+            "text": "so"
+          },
+          {
+            "text": "@"
+          },
+          {
+            "text": "v"
+          },
+          {
+            "text": "1"
+          },
+          {
+            "text": "]."
+          },
+          {
+            "text": " Для"
+          },
+          {
+            "text": " на"
+          },
+          {
+            "text": "строй"
+          },
+          {
+            "text": "ки"
+          },
+          {
+            "text": " этой"
+          },
+          {
+            "text": " функци"
+          },
+          {
+            "text": "и"
+          },
+          {
+            "text": " вам"
+          },
+          {
+            "text": " нужно"
+          },
+          {
+            "text": " будет"
+          },
+          {
+            "text": " обрат"
+          },
+          {
+            "text": "иться"
+          },
+          {
+            "text": " к"
+          },
+          {
+            "text": " ад"
+          },
+          {
+            "text": "министр"
+          },
+          {
+            "text": "атор"
+          },
+          {
+            "text": "у"
+          },
+          {
+            "text": " организации"
+          },
+          {
+            "text": "."
+          },
+          {
+            "ttft_ms": 15332.306413998595,
+            "duration_ms": 20640.488200995605,
+            "usage": {
+              "input": 1608,
+              "output": 45
+            },
+            "cost": {
+              "usd": 0.000268,
+              "currency": "USD",
+              "date": "2025-01-15",
+              "source": "https://openai.com/api/pricing/"
+            },
+            "model": "qwen2.5:7b"
+          },
+          {
+            "text": "Да, на вашем тарифе Business доступен SAML SSO [doc:sso@v1]. Для настройки этой функции вам нужно будет обратиться к администратору организации."
+          },
+          {
+            "state": "completed",
+            "sources": [
+              "doc:sso@v1",
+              "doc:public_links@v2",
+              "doc:storage_quota@v1",
+              "doc:roles@v1",
+              "doc:plan_changes@v1"
+            ],
+            "proposal": null
+          }
+        ],
+        "llm_metrics": [
+          {
+            "ttft_ms": 179.56759600201622,
+            "duration_ms": 1521.0554570076056,
+            "usage": {
+              "input": 63,
+              "output": 14
+            },
+            "cost": {
+              "usd": 1.8e-05,
+              "currency": "USD",
+              "date": "2025-01-15",
+              "source": "https://openai.com/api/pricing/"
+            },
+            "model": "qwen2.5:7b"
+          },
+          {
+            "ttft_ms": 15332.306413998595,
+            "duration_ms": 20640.488200995605,
+            "usage": {
+              "input": 1608,
+              "output": 45
+            },
+            "cost": {
+              "usd": 0.000268,
+              "currency": "USD",
+              "date": "2025-01-15",
+              "source": "https://openai.com/api/pricing/"
+            },
+            "model": "qwen2.5:7b"
+          }
+        ]
+      }
+    }
+  ],
+  "ts": 1798206858.7145329
+}

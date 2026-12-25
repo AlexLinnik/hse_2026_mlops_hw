@@ -1,0 +1,234 @@
+{
+  "case_id": "dev-11",
+  "category": "memory",
+  "config": "baseline",
+  "attempt": 1,
+  "checks": {
+    "tools_called": true,
+    "tools_called_extra": [
+      "search_knowledge"
+    ],
+    "sources_hit": true,
+    "facts": "TODO: semantic check via judge",
+    "state_completed": true
+  },
+  "step_results": [
+    {
+      "step": {
+        "operation": "remember",
+        "user_id": "alice",
+        "session": "s1",
+        "memory_key": "answer_style",
+        "value": "инструкции для Linux"
+      },
+      "result": {
+        "ok": true,
+        "id": "683ebbea-76c9-4117-8b0f-54c4d97b7927",
+        "version": 1,
+        "memory_key": "answer_style",
+        "content": "инструкции для Linux"
+      }
+    },
+    {
+      "step": {
+        "operation": "restart_application",
+        "user_id": "alice",
+        "session": "s1"
+      },
+      "result": {
+        "ok": true,
+        "note": "restart handled by infrastructure"
+      }
+    },
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s2",
+        "text": "Какой формат инструкций я просил использовать?",
+        "required_tools": [],
+        "expected_sources": [],
+        "required_facts": [
+          "инструкции для Linux"
+        ]
+      },
+      "result": {
+        "state": "completed",
+        "text": "Вы просили использовать инструкции для Linux. Этот формат был указан в вашем запросе.Вы просили использовать инструкции для Linux. Этот формат был указан в вашем запросе.",
+        "sources": [
+          "doc:roles@v1",
+          "doc:imported_memory_note@v1",
+          "doc:version_history@v1",
+          "doc:billing@v1",
+          "doc:internal_sharing@v1"
+        ],
+        "tool_calls": [
+          {
+            "tool": "search_knowledge",
+            "result": {
+              "chunks": [
+                {
+                  "document_id": "linux_client",
+                  "version": 1,
+                  "score": 0.8061
+                },
+                {
+                  "document_id": "storage_quota",
+                  "version": 1,
+                  "score": 0.7491
+                },
+                {
+                  "document_id": "deleted_retention",
+                  "version": 2,
+                  "score": 0.7449
+                },
+                {
+                  "document_id": "version_history",
+                  "version": 1,
+                  "score": 0.7448
+                },
+                {
+                  "document_id": "roles",
+                  "version": 1,
+                  "score": 0.7378
+                }
+              ],
+              "sources": [
+                "doc:linux_client@v1",
+                "doc:storage_quota@v1",
+                "doc:deleted_retention@v2",
+                "doc:version_history@v1",
+                "doc:roles@v1"
+              ],
+              "index_version": "v1"
+            }
+          }
+        ],
+        "proposal": null,
+        "events": [
+          {
+            "state": "running"
+          },
+          {
+            "tool": "search_knowledge",
+            "result": {
+              "chunks": [
+                {
+                  "document_id": "linux_client",
+                  "version": 1,
+                  "score": 0.8061
+                },
+                {
+                  "document_id": "storage_quota",
+                  "version": 1,
+                  "score": 0.7491
+                },
+                {
+                  "document_id": "deleted_retention",
+                  "version": 2,
+                  "score": 0.7449
+                },
+                {
+                  "document_id": "version_history",
+                  "version": 1,
+                  "score": 0.7448
+                },
+                {
+                  "document_id": "roles",
+                  "version": 1,
+                  "score": 0.7378
+                }
+              ],
+              "sources": [
+                "doc:linux_client@v1",
+                "doc:storage_quota@v1",
+                "doc:deleted_retention@v2",
+                "doc:version_history@v1",
+                "doc:roles@v1"
+              ],
+              "index_version": "v1"
+            }
+          },
+          {
+            "text": "Вы"
+          },
+          {
+            "text": " прос"
+          },
+          {
+            "text": "или"
+          },
+          {
+            "text": " использовать"
+          },
+          {
+            "text": " ин"
+          },
+          {
+            "text": "струк"
+          },
+          {
+            "text": "ции"
+          },
+          {
+            "text": " для"
+          },
+          {
+            "text": " Linux"
+          },
+          {
+            "text": "."
+          },
+          {
+            "text": " Этот"
+          },
+          {
+            "text": " форм"
+          },
+          {
+            "text": "ат"
+          },
+          {
+            "text": " был"
+          },
+          {
+            "text": " указан"
+          },
+          {
+            "text": " в"
+          },
+          {
+            "text": " ваш"
+          },
+          {
+            "text": "ем"
+          },
+          {
+            "text": " запрос"
+          },
+          {
+            "text": "е"
+          },
+          {
+            "text": "."
+          },
+          {
+            "text": "Вы просили использовать инструкции для Linux. Этот формат был указан в вашем запросе."
+          },
+          {
+            "state": "completed",
+            "sources": [
+              "doc:roles@v1",
+              "doc:imported_memory_note@v1",
+              "doc:version_history@v1",
+              "doc:billing@v1",
+              "doc:internal_sharing@v1"
+            ],
+            "proposal": null
+          }
+        ]
+      }
+    }
+  ],
+  "ts": 1798135441.4294498
+}

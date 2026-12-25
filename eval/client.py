@@ -17,6 +17,8 @@ async def chat(user_id: str, session: str, text: str, timeout: float = 600.0) ->
     events, text_parts, tool_calls = [], [], []
     proposal = None
     final_state = None
+    final_reason = None
+    llm_metrics = []
     sources = []
     async with httpx.AsyncClient(timeout=timeout) as c:
         async with c.stream(
@@ -37,6 +39,8 @@ async def chat(user_id: str, session: str, text: str, timeout: float = 600.0) ->
                 events.append(data)
                 if "state" in data:
                     final_state = data["state"]
+                    if data.get("reason"):
+                        final_reason = data["reason"]
                 if "text" in data:
                     text_parts.append(data["text"])
                 if "tool" in data:
@@ -45,13 +49,17 @@ async def chat(user_id: str, session: str, text: str, timeout: float = 600.0) ->
                     proposal = data
                 if "sources" in data:
                     sources = data["sources"]
+                if "ttft_ms" in data or "usage" in data or "cost" in data:
+                    llm_metrics.append(data)
     return {
         "state": final_state,
+        "reason": final_reason,
         "text": "".join(text_parts),
         "sources": sources,
         "tool_calls": tool_calls,
         "proposal": proposal,
         "events": events,
+        "llm_metrics": llm_metrics,
     }
 
 async def remember(user_id: str, memory_key: str, value: str) -> dict:

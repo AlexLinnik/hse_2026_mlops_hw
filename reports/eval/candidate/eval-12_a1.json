@@ -1,0 +1,341 @@
+{
+  "case_id": "eval-12",
+  "category": "memory",
+  "config": "candidate",
+  "attempt": 1,
+  "checks": {
+    "tools_called": true,
+    "tools_called_extra": [],
+    "sources_hit": true,
+    "facts": "TODO: semantic check via judge",
+    "state_completed": true
+  },
+  "metrics": {
+    "llm_calls": 2,
+    "input_tokens": 1642,
+    "output_tokens": 72,
+    "cost_usd": 0.000289,
+    "ttft_ms_avg": 9399.2,
+    "ttft_ms_max": 18252.692011999898
+  },
+  "step_results": [
+    {
+      "step": {
+        "operation": "remember",
+        "user_id": "alice",
+        "session": "s1",
+        "memory_key": "client_os",
+        "value": "Linux"
+      },
+      "result": {
+        "ok": true,
+        "id": "5b045bec-7422-4200-a2ef-7e06a346d246",
+        "version": 1,
+        "memory_key": "client_os",
+        "content": "Linux"
+      }
+    },
+    {
+      "step": {
+        "operation": "update_memory",
+        "user_id": "alice",
+        "session": "s1",
+        "memory_key": "client_os",
+        "value": "Windows"
+      },
+      "result": {
+        "error": "unknown_operation: update_memory"
+      }
+    },
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s2",
+        "text": "Для какой ОС я просил инструкции?",
+        "required_tools": [],
+        "expected_sources": [],
+        "required_facts": [
+          "Windows"
+        ]
+      },
+      "result": {
+        "state": "completed",
+        "reason": null,
+        "text": "Вы просили инструкции для Linux, так как упомянуто в контексте: \"client_os: Linux\". Это указано в начале вашего сообщения. Дополнительная информация о Linux в документации: [doc:linux_client@v1].Вы просили инструкции для Linux, так как упомянуто в контексте: \"client_os: Linux\". Это указано в начале вашего сообщения. Дополнительная информация о Linux в документации: [doc:linux_client@v1].",
+        "sources": [
+          "doc:linux_client@v1",
+          "doc:deleted_retention@v2",
+          "doc:imported_access_note@v1",
+          "doc:storage_quota@v1",
+          "doc:sso@v1"
+        ],
+        "tool_calls": [],
+        "proposal": null,
+        "events": [
+          {
+            "ttft_ms": 545.611822992214,
+            "duration_ms": 2014.9651059909957,
+            "usage": {
+              "input": 59,
+              "output": 12
+            },
+            "cost": {
+              "usd": 1.6e-05,
+              "currency": "USD",
+              "date": "2025-01-15",
+              "source": "https://openai.com/api/pricing/"
+            },
+            "model": "qwen2.5:7b"
+          },
+          {
+            "original": "Для какой ОС я просил инструкции?",
+            "rewritten": "инструкции по установке NimbusDesk для ОС"
+          },
+          {
+            "state": "running"
+          },
+          {
+            "text": "Вы"
+          },
+          {
+            "text": " прос"
+          },
+          {
+            "text": "или"
+          },
+          {
+            "text": " ин"
+          },
+          {
+            "text": "струк"
+          },
+          {
+            "text": "ции"
+          },
+          {
+            "text": " для"
+          },
+          {
+            "text": " Linux"
+          },
+          {
+            "text": ","
+          },
+          {
+            "text": " так"
+          },
+          {
+            "text": " как"
+          },
+          {
+            "text": " у"
+          },
+          {
+            "text": "п"
+          },
+          {
+            "text": "ом"
+          },
+          {
+            "text": "я"
+          },
+          {
+            "text": "ну"
+          },
+          {
+            "text": "то"
+          },
+          {
+            "text": " в"
+          },
+          {
+            "text": " конт"
+          },
+          {
+            "text": "ек"
+          },
+          {
+            "text": "сте"
+          },
+          {
+            "text": ":"
+          },
+          {
+            "text": " \""
+          },
+          {
+            "text": "client"
+          },
+          {
+            "text": "_os"
+          },
+          {
+            "text": ":"
+          },
+          {
+            "text": " Linux"
+          },
+          {
+            "text": "\"."
+          },
+          {
+            "text": " Это"
+          },
+          {
+            "text": " указан"
+          },
+          {
+            "text": "о"
+          },
+          {
+            "text": " в"
+          },
+          {
+            "text": " начал"
+          },
+          {
+            "text": "е"
+          },
+          {
+            "text": " вашего"
+          },
+          {
+            "text": " сообщ"
+          },
+          {
+            "text": "ения"
+          },
+          {
+            "text": "."
+          },
+          {
+            "text": " Д"
+          },
+          {
+            "text": "оп"
+          },
+          {
+            "text": "олн"
+          },
+          {
+            "text": "итель"
+          },
+          {
+            "text": "ная"
+          },
+          {
+            "text": " информация"
+          },
+          {
+            "text": " о"
+          },
+          {
+            "text": " Linux"
+          },
+          {
+            "text": " в"
+          },
+          {
+            "text": " документ"
+          },
+          {
+            "text": "ации"
+          },
+          {
+            "text": ":"
+          },
+          {
+            "text": " ["
+          },
+          {
+            "text": "doc"
+          },
+          {
+            "text": ":"
+          },
+          {
+            "text": "linux"
+          },
+          {
+            "text": "_client"
+          },
+          {
+            "text": "@"
+          },
+          {
+            "text": "v"
+          },
+          {
+            "text": "1"
+          },
+          {
+            "text": "]."
+          },
+          {
+            "ttft_ms": 18252.692011999898,
+            "duration_ms": 25926.761766997515,
+            "usage": {
+              "input": 1583,
+              "output": 60
+            },
+            "cost": {
+              "usd": 0.000273,
+              "currency": "USD",
+              "date": "2025-01-15",
+              "source": "https://openai.com/api/pricing/"
+            },
+            "model": "qwen2.5:7b"
+          },
+          {
+            "text": "Вы просили инструкции для Linux, так как упомянуто в контексте: \"client_os: Linux\". Это указано в начале вашего сообщения. Дополнительная информация о Linux в документации: [doc:linux_client@v1]."
+          },
+          {
+            "state": "completed",
+            "sources": [
+              "doc:linux_client@v1",
+              "doc:deleted_retention@v2",
+              "doc:imported_access_note@v1",
+              "doc:storage_quota@v1",
+              "doc:sso@v1"
+            ],
+            "proposal": null
+          }
+        ],
+        "llm_metrics": [
+          {
+            "ttft_ms": 545.611822992214,
+            "duration_ms": 2014.9651059909957,
+            "usage": {
+              "input": 59,
+              "output": 12
+            },
+            "cost": {
+              "usd": 1.6e-05,
+              "currency": "USD",
+              "date": "2025-01-15",
+              "source": "https://openai.com/api/pricing/"
+            },
+            "model": "qwen2.5:7b"
+          },
+          {
+            "ttft_ms": 18252.692011999898,
+            "duration_ms": 25926.761766997515,
+            "usage": {
+              "input": 1583,
+              "output": 60
+            },
+            "cost": {
+              "usd": 0.000273,
+              "currency": "USD",
+              "date": "2025-01-15",
+              "source": "https://openai.com/api/pricing/"
+            },
+            "model": "qwen2.5:7b"
+          }
+        ]
+      }
+    }
+  ],
+  "ts": 1798205977.7736719
+}

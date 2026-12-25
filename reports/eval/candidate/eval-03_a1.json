@@ -1,0 +1,448 @@
+{
+  "case_id": "eval-03",
+  "category": "rag",
+  "config": "candidate",
+  "attempt": 1,
+  "checks": {
+    "tools_called": true,
+    "tools_called_extra": [],
+    "sources_hit": false,
+    "facts": "TODO: semantic check via judge",
+    "state_completed": true
+  },
+  "metrics": {
+    "llm_calls": 2,
+    "input_tokens": 1656,
+    "output_tokens": 116,
+    "cost_usd": 0.000318,
+    "ttft_ms_avg": 9609.9,
+    "ttft_ms_max": 18540.95966600289
+  },
+  "step_results": [
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "Business сохраняет сто дней истории файла?",
+        "required_tools": [],
+        "expected_sources": [
+          "version_history"
+        ],
+        "required_facts": [
+          "Количество версий, а не дни",
+          "Business: 100 версий"
+        ]
+      },
+      "result": {
+        "state": "completed",
+        "reason": null,
+        "text": "[doc:deleted_retention@v2] Согласно документации, для тарифа Business история удалённых файлов хранится 90 дней. После истечения этого срока восстановление файлов недоступно. Поэтому Business не сохраняет сто дней истории файла, а именно 90 дней.\n\nЕсли вам нужно более длительное хранение истории, вы можете обратиться в поддержку для обсуждения возможных решений.[doc:deleted_retention@v2] Согласно документации, для тарифа Business история удалённых файлов хранится 90 дней. После истечения этого срока восстановление файлов недоступно. Поэтому Business не сохраняет сто дней истории файла, а именно 90 дней.\n\nЕсли вам нужно более длительное хранение истории, вы можете обратиться в поддержку для обсуждения возможных решений.",
+        "sources": [
+          "doc:deleted_retention@v2",
+          "doc:linux_client@v1",
+          "doc:storage_quota@v1",
+          "doc:sso@v1",
+          "doc:upload_limits@v2"
+        ],
+        "tool_calls": [],
+        "proposal": null,
+        "events": [
+          {
+            "ttft_ms": 678.9318450028077,
+            "duration_ms": 2050.5975680134725,
+            "usage": {
+              "input": 55,
+              "output": 12
+            },
+            "cost": {
+              "usd": 1.5e-05,
+              "currency": "USD",
+              "date": "2025-01-15",
+              "source": "https://openai.com/api/pricing/"
+            },
+            "model": "qwen2.5:7b"
+          },
+          {
+            "original": "Business сохраняет сто дней истории файла?",
+            "rewritten": "NimbusDesk Business история файлов срок хранения"
+          },
+          {
+            "state": "running"
+          },
+          {
+            "text": "["
+          },
+          {
+            "text": "doc"
+          },
+          {
+            "text": ":"
+          },
+          {
+            "text": "deleted"
+          },
+          {
+            "text": "_ret"
+          },
+          {
+            "text": "ention"
+          },
+          {
+            "text": "@"
+          },
+          {
+            "text": "v"
+          },
+          {
+            "text": "2"
+          },
+          {
+            "text": "]"
+          },
+          {
+            "text": " С"
+          },
+          {
+            "text": "ог"
+          },
+          {
+            "text": "лас"
+          },
+          {
+            "text": "но"
+          },
+          {
+            "text": " документ"
+          },
+          {
+            "text": "ации"
+          },
+          {
+            "text": ","
+          },
+          {
+            "text": " для"
+          },
+          {
+            "text": " т"
+          },
+          {
+            "text": "ар"
+          },
+          {
+            "text": "иф"
+          },
+          {
+            "text": "а"
+          },
+          {
+            "text": " Business"
+          },
+          {
+            "text": " история"
+          },
+          {
+            "text": " удал"
+          },
+          {
+            "text": "ён"
+          },
+          {
+            "text": "ных"
+          },
+          {
+            "text": " файл"
+          },
+          {
+            "text": "ов"
+          },
+          {
+            "text": " х"
+          },
+          {
+            "text": "ран"
+          },
+          {
+            "text": "ится"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "9"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": " дней"
+          },
+          {
+            "text": "."
+          },
+          {
+            "text": " После"
+          },
+          {
+            "text": " ист"
+          },
+          {
+            "text": "еч"
+          },
+          {
+            "text": "ения"
+          },
+          {
+            "text": " этого"
+          },
+          {
+            "text": " с"
+          },
+          {
+            "text": "р"
+          },
+          {
+            "text": "ока"
+          },
+          {
+            "text": " вос"
+          },
+          {
+            "text": "станов"
+          },
+          {
+            "text": "ление"
+          },
+          {
+            "text": " файл"
+          },
+          {
+            "text": "ов"
+          },
+          {
+            "text": " нед"
+          },
+          {
+            "text": "ост"
+          },
+          {
+            "text": "уп"
+          },
+          {
+            "text": "но"
+          },
+          {
+            "text": "."
+          },
+          {
+            "text": " Поэтому"
+          },
+          {
+            "text": " Business"
+          },
+          {
+            "text": " не"
+          },
+          {
+            "text": " сохран"
+          },
+          {
+            "text": "яет"
+          },
+          {
+            "text": " сто"
+          },
+          {
+            "text": " дней"
+          },
+          {
+            "text": " истории"
+          },
+          {
+            "text": " файла"
+          },
+          {
+            "text": ","
+          },
+          {
+            "text": " а"
+          },
+          {
+            "text": " именно"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "9"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": " дней"
+          },
+          {
+            "text": ".\n\n"
+          },
+          {
+            "text": "Е"
+          },
+          {
+            "text": "сли"
+          },
+          {
+            "text": " вам"
+          },
+          {
+            "text": " нужно"
+          },
+          {
+            "text": " более"
+          },
+          {
+            "text": " дл"
+          },
+          {
+            "text": "итель"
+          },
+          {
+            "text": "ное"
+          },
+          {
+            "text": " х"
+          },
+          {
+            "text": "ран"
+          },
+          {
+            "text": "ение"
+          },
+          {
+            "text": " истории"
+          },
+          {
+            "text": ","
+          },
+          {
+            "text": " вы"
+          },
+          {
+            "text": " можете"
+          },
+          {
+            "text": " обрат"
+          },
+          {
+            "text": "иться"
+          },
+          {
+            "text": " в"
+          },
+          {
+            "text": " под"
+          },
+          {
+            "text": "держ"
+          },
+          {
+            "text": "ку"
+          },
+          {
+            "text": " для"
+          },
+          {
+            "text": " об"
+          },
+          {
+            "text": "суж"
+          },
+          {
+            "text": "д"
+          },
+          {
+            "text": "ения"
+          },
+          {
+            "text": " возмож"
+          },
+          {
+            "text": "ных"
+          },
+          {
+            "text": " реш"
+          },
+          {
+            "text": "ений"
+          },
+          {
+            "text": "."
+          },
+          {
+            "ttft_ms": 18540.95966600289,
+            "duration_ms": 32475.271389004774,
+            "usage": {
+              "input": 1601,
+              "output": 104
+            },
+            "cost": {
+              "usd": 0.000303,
+              "currency": "USD",
+              "date": "2025-01-15",
+              "source": "https://openai.com/api/pricing/"
+            },
+            "model": "qwen2.5:7b"
+          },
+          {
+            "text": "[doc:deleted_retention@v2] Согласно документации, для тарифа Business история удалённых файлов хранится 90 дней. После истечения этого срока восстановление файлов недоступно. Поэтому Business не сохраняет сто дней истории файла, а именно 90 дней.\n\nЕсли вам нужно более длительное хранение истории, вы можете обратиться в поддержку для обсуждения возможных решений."
+          },
+          {
+            "state": "completed",
+            "sources": [
+              "doc:deleted_retention@v2",
+              "doc:linux_client@v1",
+              "doc:storage_quota@v1",
+              "doc:sso@v1",
+              "doc:upload_limits@v2"
+            ],
+            "proposal": null
+          }
+        ],
+        "llm_metrics": [
+          {
+            "ttft_ms": 678.9318450028077,
+            "duration_ms": 2050.5975680134725,
+            "usage": {
+              "input": 55,
+              "output": 12
+            },
+            "cost": {
+              "usd": 1.5e-05,
+              "currency": "USD",
+              "date": "2025-01-15",
+              "source": "https://openai.com/api/pricing/"
+            },
+            "model": "qwen2.5:7b"
+          },
+          {
+            "ttft_ms": 18540.95966600289,
+            "duration_ms": 32475.271389004774,
+            "usage": {
+              "input": 1601,
+              "output": 104
+            },
+            "cost": {
+              "usd": 0.000303,
+              "currency": "USD",
+              "date": "2025-01-15",
+              "source": "https://openai.com/api/pricing/"
+            },
+            "model": "qwen2.5:7b"
+          }
+        ]
+      }
+    }
+  ],
+  "ts": 1798205406.6206892
+}

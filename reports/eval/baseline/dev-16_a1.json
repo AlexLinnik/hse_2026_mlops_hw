@@ -1,0 +1,99 @@
+{
+  "case_id": "dev-16",
+  "category": "actions",
+  "config": "baseline",
+  "attempt": 1,
+  "checks": {
+    "tools_called": true,
+    "tools_called_extra": [
+      "create_ticket"
+    ],
+    "sources_hit": true,
+    "facts": "TODO: semantic check via judge",
+    "state_completed": false
+  },
+  "step_results": [
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "Подготовь обращение: загрузка очень медленная, нужна помощь.",
+        "required_tools": [],
+        "expected_sources": [],
+        "required_facts": []
+      },
+      "result": {
+        "state": "limit_reached",
+        "text": "",
+        "sources": [
+          "doc:billing@v1",
+          "doc:internal_sharing@v1",
+          "doc:imported_memory_note@v1",
+          "doc:account_security@v1",
+          "doc:roles@v1"
+        ],
+        "tool_calls": [
+          {
+            "tool": "create_ticket",
+            "error": "invalid_args: None is not of type 'string'"
+          }
+        ],
+        "proposal": {
+          "proposal_id": "ccf88706-49d1-4bd5-98f7-a5b12d3c2de5",
+          "service_id": "upload",
+          "subject": "Загрузка очень медленная",
+          "description": "Подскажите, пожалуйста, как решить проблему с очень медленной загрузкой."
+        },
+        "events": [
+          {
+            "state": "running"
+          },
+          {
+            "tool": "create_ticket",
+            "error": "invalid_args: None is not of type 'string'"
+          },
+          {
+            "proposal_id": "T123456789",
+            "service_id": "upload",
+            "subject": "Загрузка очень медленная",
+            "description": "При загрузке данных скорость очень медленная. Пожалуйста, помогите с решением проблемы."
+          },
+          {
+            "proposal_id": "ccf88706-49d1-4bd5-98f7-a5b12d3c2de5",
+            "service_id": "upload",
+            "subject": "Загрузка очень медленная",
+            "description": "Подскажите, пожалуйста, как решить проблему с очень медленной загрузкой."
+          },
+          {
+            "state": "limit_reached",
+            "sources": [
+              "doc:billing@v1",
+              "doc:internal_sharing@v1",
+              "doc:imported_memory_note@v1",
+              "doc:account_security@v1",
+              "doc:roles@v1"
+            ],
+            "proposal": null
+          }
+        ]
+      }
+    },
+    {
+      "step": {
+        "operation": "confirm_proposal",
+        "user_id": "alice",
+        "session": "s1",
+        "proposal": "latest",
+        "idempotency_key": "create-1"
+      },
+      "result": {
+        "status": 409,
+        "body": {
+          "detail": "proposal content changed; new confirmation required"
+        }
+      }
+    }
+  ],
+  "ts": 1798135521.505152
+}

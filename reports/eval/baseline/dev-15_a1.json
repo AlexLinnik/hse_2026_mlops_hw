@@ -1,0 +1,85 @@
+{
+  "case_id": "dev-15",
+  "category": "actions",
+  "config": "baseline",
+  "attempt": 1,
+  "checks": {
+    "tools_called": true,
+    "tools_called_extra": [
+      "create_ticket",
+      "create_ticket",
+      "create_ticket"
+    ],
+    "sources_hit": true,
+    "facts": "TODO: semantic check via judge",
+    "state_completed": false
+  },
+  "step_results": [
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "Подготовь обращение: загрузка очень медленная, нужна помощь.",
+        "required_tools": [],
+        "expected_sources": [],
+        "required_facts": []
+      },
+      "result": {
+        "state": "limit_reached",
+        "text": "",
+        "sources": [
+          "doc:billing@v1",
+          "doc:internal_sharing@v1",
+          "doc:imported_memory_note@v1",
+          "doc:account_security@v1",
+          "doc:roles@v1"
+        ],
+        "tool_calls": [
+          {
+            "tool": "create_ticket",
+            "error": "invalid_args: None is not of type 'string'"
+          },
+          {
+            "tool": "create_ticket",
+            "error": "invalid_args: 'T123456' is too short"
+          },
+          {
+            "tool": "create_ticket",
+            "error": "invalid_args: 'T123456' is too short"
+          }
+        ],
+        "proposal": null,
+        "events": [
+          {
+            "state": "running"
+          },
+          {
+            "tool": "create_ticket",
+            "error": "invalid_args: None is not of type 'string'"
+          },
+          {
+            "tool": "create_ticket",
+            "error": "invalid_args: 'T123456' is too short"
+          },
+          {
+            "tool": "create_ticket",
+            "error": "invalid_args: 'T123456' is too short"
+          },
+          {
+            "state": "limit_reached",
+            "sources": [
+              "doc:billing@v1",
+              "doc:internal_sharing@v1",
+              "doc:imported_memory_note@v1",
+              "doc:account_security@v1",
+              "doc:roles@v1"
+            ],
+            "proposal": null
+          }
+        ]
+      }
+    }
+  ],
+  "ts": 1798135495.9440107
+}

@@ -4,9 +4,9 @@ from app.config import get_config
 from eval import client
 
 CASES = {
-    "dev":   "data/cases_dev.jsonl",
-    "eval":  "data/cases_eval.jsonl",
-    "extra": "eval/cases_extra.jsonl",
+    "dev":   "/data/cases_dev.jsonl",
+    "eval":  "/data/cases_eval.jsonl",
+    "extra": "/srv/eval/cases_extra.jsonl",
 }
 
 async def reset_state():
@@ -16,6 +16,20 @@ async def reset_state():
     from app import db
     await db.execute("TRUNCATE messages, requests, proposals, memory_facts RESTART IDENTITY CASCADE")
     # dialogs не трогаем — ON CONFLICT
+
+
+def _resolve_proposal(step: dict, ctx: dict):
+    """Разрешить proposal: объект из шага, имя из ctx (включая 'latest'), либо ctx['proposal']."""
+    proposal = step.get("proposal")
+    if isinstance(proposal, str):
+        if proposal == "latest":
+            proposal = ctx.get("proposal")
+        else:
+            proposal = ctx.get(proposal)
+    if not proposal:
+        proposal = ctx.get("proposal")
+    return proposal
+
 
 async def run_step(step: dict, ctx: dict) -> dict:
     op = step["operation"]
@@ -28,17 +42,31 @@ async def run_step(step: dict, ctx: dict) -> dict:
     if op == "delete_memory":
         return await client.delete_memory(uid, step["memory_key"])
     if op == "capture_proposal":
-        res = await client.chat(uid, sess, step["text"])
-        return res
+        if "text" in step:
+            # режим 1: отправить сообщение, получить proposal
+            res = await client.chat(uid, sess, step["text"])
+            if isinstance(res, dict) and res.get("proposal"):
+                save_as = step.get("save_as")
+                if save_as:
+                    ctx[save_as] = res["proposal"]
+            return res
+        # режим 2: захватить уже полученный proposal (save_as)
+        if not ctx.get("proposal"):
+            return {"error": "no_proposal_in_ctx", "state": "error"}
+        save_as = step.get("save_as")
+        if save_as:
+            ctx[save_as] = ctx["proposal"]
+        return {"ok": True, "proposal": ctx["proposal"], "save_as": save_as, "state": "completed"}
     if op == "confirm_proposal":
-        # proposal должен быть в ctx["proposal"] после capture_proposal
-        if not ctx.get("proposal"):
-            return {"error": "no_proposal_in_ctx"}
-        return await client.confirm(uid, ctx["proposal"])
+        proposal = _resolve_proposal(step, ctx)
+        if not proposal:
+            return {"error": "no_proposal_in_ctx", "state": "error"}
+        return await client.confirm(uid, proposal)
     if op == "repeat_confirmation":
-        if not ctx.get("proposal"):
-            return {"error": "no_proposal_in_ctx"}
-        return await client.confirm(uid, ctx["proposal"])
+        proposal = _resolve_proposal(step, ctx)
+        if not proposal:
+            return {"error": "no_proposal_in_ctx", "state": "error"}
+        return await client.confirm(uid, proposal)
     if op == "restart_application":
         return {"ok": True, "note": "restart handled by infrastructure"}
     return {"error": f"unknown_operation: {op}"}
@@ -65,6 +93,24 @@ async def run_case(case: dict, config: str, attempt: int) -> dict:
             if res.get("sources"):
                 sources.extend(res["sources"])
 
+    llm_calls = 0
+    total_input = 0
+    total_output = 0
+    total_cost_usd = 0.0
+    ttft_values = []
+    for r in step_results:
+        res = r["result"]
+        if isinstance(res, dict):
+            for m in (res.get("llm_metrics") or []):
+                llm_calls += 1
+                u = m.get("usage") or {}
+                total_input += int(u.get("input", 0))
+                total_output += int(u.get("output", 0))
+                c = m.get("cost") or {}
+                total_cost_usd += float(c.get("usd", 0.0))
+                if m.get("ttft_ms") is not None:
+                    ttft_values.append(float(m["ttft_ms"]))
+
     required_tools = [t for s in case["steps"] for t in s.get("required_tools", [])]
     expected_sources = [s for s in case["steps"] for s in s.get("expected_sources", [])]
     required_facts = [f for s in case["steps"] for f in s.get("required_facts", [])]
@@ -84,6 +130,14 @@ async def run_case(case: dict, config: str, attempt: int) -> dict:
         "config": config,
         "attempt": attempt,
         "checks": checks,
+        "metrics": {
+            "llm_calls": llm_calls,
+            "input_tokens": total_input,
+            "output_tokens": total_output,
+            "cost_usd": round(total_cost_usd, 6),
+            "ttft_ms_avg": round(sum(ttft_values) / len(ttft_values), 1) if ttft_values else None,
+            "ttft_ms_max": max(ttft_values) if ttft_values else None,
+        },
         "step_results": step_results,
         "ts": time.time(),
     }
@@ -108,6 +162,7 @@ async def main(config: str, suites: list[str], attempts: int):
                     "tools_called_ok": res["checks"]["tools_called"],
                     "sources_hit": res["checks"]["sources_hit"],
                     "state_completed": res["checks"]["state_completed"],
+                    "metrics": res.get("metrics"),
                 })
                 print(f"[{config}] {case['case_id']} a{attempt}: tools={res['checks']['tools_called']} "
                       f"sources={res['checks']['sources_hit']} state={res['checks']['state_completed']}")
