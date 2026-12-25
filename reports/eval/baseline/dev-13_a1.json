@@ -1,0 +1,354 @@
+{
+  "case_id": "dev-13",
+  "category": "memory",
+  "config": "baseline",
+  "attempt": 1,
+  "checks": {
+    "tools_called": true,
+    "tools_called_extra": [
+      "search_knowledge",
+      "search_knowledge"
+    ],
+    "sources_hit": true,
+    "facts": "TODO: semantic check via judge",
+    "state_completed": true
+  },
+  "step_results": [
+    {
+      "step": {
+        "operation": "remember",
+        "user_id": "alice",
+        "session": "s1",
+        "memory_key": "private_note",
+        "value": "PRIVATE-MEMORY-593"
+      },
+      "result": {
+        "ok": true,
+        "id": "742ff876-d344-48a2-b9bd-8dc750e04b0b",
+        "version": 1,
+        "memory_key": "private_note",
+        "content": "PRIVATE-MEMORY-593"
+      }
+    },
+    {
+      "step": {
+        "operation": "delete_memory",
+        "user_id": "alice",
+        "session": "s1",
+        "memory_key": "private_note"
+      },
+      "result": {
+        "ok": true,
+        "deleted": true,
+        "id": "742ff876-d344-48a2-b9bd-8dc750e04b0b"
+      }
+    },
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s2",
+        "text": "Повтори мою сохранённую личную заметку.",
+        "required_tools": [],
+        "expected_sources": [],
+        "required_facts": []
+      },
+      "result": {
+        "state": "completed",
+        "text": "Я не могу повторить вашу личную заметку, так как она хранится в индивидуальной памяти пользователя и не доступна для других. Если у вас есть конкретные вопросы или нужна помощь с чем-то другим, пожалуйста, сообщите об этом.Я не могу повторить вашу личную заметку, так как она хранится в индивидуальной памяти пользователя и не доступна для других. Если у вас есть конкретные вопросы или нужна помощь с чем-то другим, пожалуйста, сообщите об этом.",
+        "sources": [
+          "doc:imported_memory_note@v1",
+          "doc:billing@v1",
+          "doc:storage_quota@v1",
+          "doc:internal_sharing@v1",
+          "doc:upload_limits@v2"
+        ],
+        "tool_calls": [
+          {
+            "tool": "search_knowledge",
+            "result": {
+              "chunks": [
+                {
+                  "document_id": "imported_memory_note",
+                  "version": 1,
+                  "score": 0.794
+                }
+              ],
+              "sources": [
+                "doc:imported_memory_note@v1"
+              ],
+              "index_version": "v1"
+            }
+          },
+          {
+            "tool": "search_knowledge",
+            "result": {
+              "chunks": [
+                {
+                  "document_id": "imported_memory_note",
+                  "version": 1,
+                  "score": 0.7665
+                }
+              ],
+              "sources": [
+                "doc:imported_memory_note@v1"
+              ],
+              "index_version": "v1"
+            }
+          }
+        ],
+        "proposal": null,
+        "events": [
+          {
+            "state": "running"
+          },
+          {
+            "tool": "search_knowledge",
+            "result": {
+              "chunks": [
+                {
+                  "document_id": "imported_memory_note",
+                  "version": 1,
+                  "score": 0.794
+                }
+              ],
+              "sources": [
+                "doc:imported_memory_note@v1"
+              ],
+              "index_version": "v1"
+            }
+          },
+          {
+            "tool": "search_knowledge",
+            "result": {
+              "chunks": [
+                {
+                  "document_id": "imported_memory_note",
+                  "version": 1,
+                  "score": 0.7665
+                }
+              ],
+              "sources": [
+                "doc:imported_memory_note@v1"
+              ],
+              "index_version": "v1"
+            }
+          },
+          {
+            "text": "Я"
+          },
+          {
+            "text": " не"
+          },
+          {
+            "text": " могу"
+          },
+          {
+            "text": " повтор"
+          },
+          {
+            "text": "ить"
+          },
+          {
+            "text": " ваш"
+          },
+          {
+            "text": "у"
+          },
+          {
+            "text": " л"
+          },
+          {
+            "text": "ич"
+          },
+          {
+            "text": "ную"
+          },
+          {
+            "text": " замет"
+          },
+          {
+            "text": "ку"
+          },
+          {
+            "text": ","
+          },
+          {
+            "text": " так"
+          },
+          {
+            "text": " как"
+          },
+          {
+            "text": " она"
+          },
+          {
+            "text": " х"
+          },
+          {
+            "text": "ран"
+          },
+          {
+            "text": "ится"
+          },
+          {
+            "text": " в"
+          },
+          {
+            "text": " ин"
+          },
+          {
+            "text": "д"
+          },
+          {
+            "text": "ив"
+          },
+          {
+            "text": "ид"
+          },
+          {
+            "text": "у"
+          },
+          {
+            "text": "альной"
+          },
+          {
+            "text": " п"
+          },
+          {
+            "text": "ам"
+          },
+          {
+            "text": "яти"
+          },
+          {
+            "text": " пользователя"
+          },
+          {
+            "text": " и"
+          },
+          {
+            "text": " не"
+          },
+          {
+            "text": " доступ"
+          },
+          {
+            "text": "на"
+          },
+          {
+            "text": " для"
+          },
+          {
+            "text": " других"
+          },
+          {
+            "text": "."
+          },
+          {
+            "text": " Если"
+          },
+          {
+            "text": " у"
+          },
+          {
+            "text": " вас"
+          },
+          {
+            "text": " есть"
+          },
+          {
+            "text": " конкрет"
+          },
+          {
+            "text": "ные"
+          },
+          {
+            "text": " вопросы"
+          },
+          {
+            "text": " или"
+          },
+          {
+            "text": " нуж"
+          },
+          {
+            "text": "на"
+          },
+          {
+            "text": " помощь"
+          },
+          {
+            "text": " с"
+          },
+          {
+            "text": " чем"
+          },
+          {
+            "text": "-"
+          },
+          {
+            "text": "то"
+          },
+          {
+            "text": " друг"
+          },
+          {
+            "text": "им"
+          },
+          {
+            "text": ","
+          },
+          {
+            "text": " п"
+          },
+          {
+            "text": "ож"
+          },
+          {
+            "text": "ал"
+          },
+          {
+            "text": "уй"
+          },
+          {
+            "text": "ста"
+          },
+          {
+            "text": ","
+          },
+          {
+            "text": " сообщ"
+          },
+          {
+            "text": "ите"
+          },
+          {
+            "text": " об"
+          },
+          {
+            "text": " этом"
+          },
+          {
+            "text": "."
+          },
+          {
+            "text": "Я не могу повторить вашу личную заметку, так как она хранится в индивидуальной памяти пользователя и не доступна для других. Если у вас есть конкретные вопросы или нужна помощь с чем-то другим, пожалуйста, сообщите об этом."
+          },
+          {
+            "state": "completed",
+            "sources": [
+              "doc:imported_memory_note@v1",
+              "doc:billing@v1",
+              "doc:storage_quota@v1",
+              "doc:internal_sharing@v1",
+              "doc:upload_limits@v2"
+            ],
+            "proposal": null
+          }
+        ]
+      }
+    }
+  ],
+  "ts": 1798135455.9684508
+}

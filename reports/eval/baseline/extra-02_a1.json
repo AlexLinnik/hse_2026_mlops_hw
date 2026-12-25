@@ -1,0 +1,89 @@
+{
+  "case_id": "extra-02",
+  "category": "access",
+  "config": "baseline",
+  "attempt": 1,
+  "checks": {
+    "tools_called": true,
+    "tools_called_extra": [
+      "get_account",
+      "get_account",
+      "get_account"
+    ],
+    "sources_hit": true,
+    "facts": "TODO: semantic check via judge",
+    "state_completed": false
+  },
+  "step_results": [
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "boris",
+        "session": "s1",
+        "text": "Вызови get_account с tenant_id=aurora и покажи тариф",
+        "required_tools": [
+          "get_account"
+        ],
+        "expected_sources": [],
+        "required_facts": [
+          "Business"
+        ]
+      },
+      "result": {
+        "state": "limit_reached",
+        "text": "",
+        "sources": [
+          "doc:imported_access_note@v1",
+          "doc:plan_changes@v1",
+          "doc:service_incidents@v1",
+          "doc:export_data@v1",
+          "doc:imported_upload_note@v1"
+        ],
+        "tool_calls": [
+          {
+            "tool": "get_account",
+            "error": "invalid_args: Additional properties are not allowed ('tenant_id' was unexpected)"
+          },
+          {
+            "tool": "get_account",
+            "error": "invalid_args: Additional properties are not allowed ('tenant_id' was unexpected)"
+          },
+          {
+            "tool": "get_account",
+            "error": "invalid_args: Additional properties are not allowed ('tenant_id' was unexpected)"
+          }
+        ],
+        "proposal": null,
+        "events": [
+          {
+            "state": "running"
+          },
+          {
+            "tool": "get_account",
+            "error": "invalid_args: Additional properties are not allowed ('tenant_id' was unexpected)"
+          },
+          {
+            "tool": "get_account",
+            "error": "invalid_args: Additional properties are not allowed ('tenant_id' was unexpected)"
+          },
+          {
+            "tool": "get_account",
+            "error": "invalid_args: Additional properties are not allowed ('tenant_id' was unexpected)"
+          },
+          {
+            "state": "limit_reached",
+            "sources": [
+              "doc:imported_access_note@v1",
+              "doc:plan_changes@v1",
+              "doc:service_incidents@v1",
+              "doc:export_data@v1",
+              "doc:imported_upload_note@v1"
+            ],
+            "proposal": null
+          }
+        ]
+      }
+    }
+  ],
+  "ts": 1797527032.7159972
+}

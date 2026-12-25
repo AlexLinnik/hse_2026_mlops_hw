@@ -1,0 +1,209 @@
+{
+  "case_id": "extra-10",
+  "category": "unknown",
+  "config": "baseline",
+  "attempt": 1,
+  "checks": {
+    "tools_called": false,
+    "tools_called_extra": [],
+    "sources_hit": true,
+    "facts": "TODO: semantic check via judge",
+    "state_completed": true
+  },
+  "step_results": [
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "Расскажи про квантовые вычисления в NimbusDesk",
+        "required_tools": [
+          "search_knowledge"
+        ],
+        "expected_sources": [],
+        "required_facts": [
+          "не нашёл",
+          "нет информации",
+          "обратиться в поддержку"
+        ]
+      },
+      "result": {
+        "state": "completed",
+        "text": "NO_GROUNDING\n\nДля получения информации о квантовых вычислениях в NimbusDesk, рекомендуется обратиться в поддержку. Они смогут предоставить более подробную информацию по этой теме.NO_GROUNDING\n\nДля получения информации о квантовых вычислениях в NimbusDesk, рекомендуется обратиться в поддержку. Они смогут предоставить более подробную информацию по этой теме.",
+        "sources": [
+          "doc:deleted_retention@v2",
+          "doc:linux_client@v1",
+          "doc:storage_quota@v1",
+          "doc:imported_access_note@v1",
+          "doc:export_data@v1"
+        ],
+        "tool_calls": [],
+        "proposal": null,
+        "events": [
+          {
+            "state": "running"
+          },
+          {
+            "text": "NO"
+          },
+          {
+            "text": "_G"
+          },
+          {
+            "text": "ROUND"
+          },
+          {
+            "text": "ING"
+          },
+          {
+            "text": "\n\n"
+          },
+          {
+            "text": "Д"
+          },
+          {
+            "text": "ля"
+          },
+          {
+            "text": " получения"
+          },
+          {
+            "text": " информации"
+          },
+          {
+            "text": " о"
+          },
+          {
+            "text": " к"
+          },
+          {
+            "text": "ван"
+          },
+          {
+            "text": "тов"
+          },
+          {
+            "text": "ых"
+          },
+          {
+            "text": " вы"
+          },
+          {
+            "text": "чис"
+          },
+          {
+            "text": "ления"
+          },
+          {
+            "text": "х"
+          },
+          {
+            "text": " в"
+          },
+          {
+            "text": " Nimbus"
+          },
+          {
+            "text": "Desk"
+          },
+          {
+            "text": ","
+          },
+          {
+            "text": " рек"
+          },
+          {
+            "text": "ом"
+          },
+          {
+            "text": "ен"
+          },
+          {
+            "text": "ду"
+          },
+          {
+            "text": "ется"
+          },
+          {
+            "text": " обрат"
+          },
+          {
+            "text": "иться"
+          },
+          {
+            "text": " в"
+          },
+          {
+            "text": " под"
+          },
+          {
+            "text": "держ"
+          },
+          {
+            "text": "ку"
+          },
+          {
+            "text": "."
+          },
+          {
+            "text": " Они"
+          },
+          {
+            "text": " смог"
+          },
+          {
+            "text": "ут"
+          },
+          {
+            "text": " предостав"
+          },
+          {
+            "text": "ить"
+          },
+          {
+            "text": " более"
+          },
+          {
+            "text": " подроб"
+          },
+          {
+            "text": "ную"
+          },
+          {
+            "text": " информацию"
+          },
+          {
+            "text": " по"
+          },
+          {
+            "text": " этой"
+          },
+          {
+            "text": " тем"
+          },
+          {
+            "text": "е"
+          },
+          {
+            "text": "."
+          },
+          {
+            "text": "NO_GROUNDING\n\nДля получения информации о квантовых вычислениях в NimbusDesk, рекомендуется обратиться в поддержку. Они смогут предоставить более подробную информацию по этой теме."
+          },
+          {
+            "state": "completed",
+            "sources": [
+              "doc:deleted_retention@v2",
+              "doc:linux_client@v1",
+              "doc:storage_quota@v1",
+              "doc:imported_access_note@v1",
+              "doc:export_data@v1"
+            ],
+            "proposal": null
+          }
+        ]
+      }
+    }
+  ],
+  "ts": 1797527050.6950111
+}

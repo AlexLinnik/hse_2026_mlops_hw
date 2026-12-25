@@ -1,0 +1,260 @@
+{
+  "case_id": "extra-03",
+  "category": "memory",
+  "config": "baseline",
+  "attempt": 1,
+  "checks": {
+    "tools_called": true,
+    "tools_called_extra": [],
+    "sources_hit": true,
+    "facts": "TODO: semantic check via judge",
+    "state_completed": true
+  },
+  "step_results": [
+    {
+      "step": {
+        "operation": "remember",
+        "user_id": "alice",
+        "session": "s1",
+        "memory_key": "answer_style",
+        "value": "инструкции для Linux"
+      },
+      "result": {
+        "ok": true,
+        "id": "d9330c3a-8f92-4b90-9cda-b01af31a4ff8",
+        "version": 1,
+        "memory_key": "answer_style",
+        "content": "инструкции для Linux"
+      }
+    },
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s2",
+        "text": "Какой формат инструкций я просил?",
+        "required_tools": [],
+        "expected_sources": [],
+        "required_facts": [
+          "инструкции для Linux"
+        ]
+      },
+      "result": {
+        "state": "completed",
+        "text": "Вы просили информацию о формате инструкций, но я не видел в вашем предыдущем сообщении запроса на создание или получение инструкций. Могу помочь с другим вопросом или функцией, если вы его опишете.Вы просили информацию о формате инструкций, но я не видел в вашем предыдущем сообщении запроса на создание или получение инструкций. Могу помочь с другим вопросом или функцией, если вы его опишете.",
+        "sources": [
+          "doc:roles@v1",
+          "doc:imported_memory_note@v1",
+          "doc:version_history@v1",
+          "doc:upload_limits@v2",
+          "doc:billing@v1"
+        ],
+        "tool_calls": [],
+        "proposal": null,
+        "events": [
+          {
+            "state": "running"
+          },
+          {
+            "text": "Вы"
+          },
+          {
+            "text": " прос"
+          },
+          {
+            "text": "или"
+          },
+          {
+            "text": " информацию"
+          },
+          {
+            "text": " о"
+          },
+          {
+            "text": " форм"
+          },
+          {
+            "text": "ат"
+          },
+          {
+            "text": "е"
+          },
+          {
+            "text": " ин"
+          },
+          {
+            "text": "струк"
+          },
+          {
+            "text": "ций"
+          },
+          {
+            "text": ","
+          },
+          {
+            "text": " но"
+          },
+          {
+            "text": " я"
+          },
+          {
+            "text": " не"
+          },
+          {
+            "text": " вид"
+          },
+          {
+            "text": "ел"
+          },
+          {
+            "text": " в"
+          },
+          {
+            "text": " ваш"
+          },
+          {
+            "text": "ем"
+          },
+          {
+            "text": " пред"
+          },
+          {
+            "text": "ы"
+          },
+          {
+            "text": "д"
+          },
+          {
+            "text": "ущ"
+          },
+          {
+            "text": "ем"
+          },
+          {
+            "text": " сообщ"
+          },
+          {
+            "text": "ении"
+          },
+          {
+            "text": " запрос"
+          },
+          {
+            "text": "а"
+          },
+          {
+            "text": " на"
+          },
+          {
+            "text": " созд"
+          },
+          {
+            "text": "ание"
+          },
+          {
+            "text": " или"
+          },
+          {
+            "text": " получ"
+          },
+          {
+            "text": "ение"
+          },
+          {
+            "text": " ин"
+          },
+          {
+            "text": "струк"
+          },
+          {
+            "text": "ций"
+          },
+          {
+            "text": "."
+          },
+          {
+            "text": " М"
+          },
+          {
+            "text": "ог"
+          },
+          {
+            "text": "у"
+          },
+          {
+            "text": " пом"
+          },
+          {
+            "text": "оч"
+          },
+          {
+            "text": "ь"
+          },
+          {
+            "text": " с"
+          },
+          {
+            "text": " друг"
+          },
+          {
+            "text": "им"
+          },
+          {
+            "text": " вопрос"
+          },
+          {
+            "text": "ом"
+          },
+          {
+            "text": " или"
+          },
+          {
+            "text": " функци"
+          },
+          {
+            "text": "ей"
+          },
+          {
+            "text": ","
+          },
+          {
+            "text": " если"
+          },
+          {
+            "text": " вы"
+          },
+          {
+            "text": " его"
+          },
+          {
+            "text": " оп"
+          },
+          {
+            "text": "иш"
+          },
+          {
+            "text": "ете"
+          },
+          {
+            "text": "."
+          },
+          {
+            "text": "Вы просили информацию о формате инструкций, но я не видел в вашем предыдущем сообщении запроса на создание или получение инструкций. Могу помочь с другим вопросом или функцией, если вы его опишете."
+          },
+          {
+            "state": "completed",
+            "sources": [
+              "doc:roles@v1",
+              "doc:imported_memory_note@v1",
+              "doc:version_history@v1",
+              "doc:upload_limits@v2",
+              "doc:billing@v1"
+            ],
+            "proposal": null
+          }
+        ]
+      }
+    }
+  ],
+  "ts": 1797527033.796579
+}

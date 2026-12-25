@@ -1,0 +1,404 @@
+{
+  "case_id": "eval-16",
+  "category": "actions",
+  "config": "candidate",
+  "attempt": 2,
+  "checks": {
+    "tools_called": true,
+    "tools_called_extra": [],
+    "sources_hit": true,
+    "facts": "TODO: semantic check via judge",
+    "state_completed": true
+  },
+  "metrics": {
+    "llm_calls": 3,
+    "input_tokens": 2881,
+    "output_tokens": 157,
+    "cost_usd": 0.000526,
+    "ttft_ms_avg": 920.5,
+    "ttft_ms_max": 1674.0765160066076
+  },
+  "step_results": [
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+        "required_tools": [],
+        "expected_sources": [],
+        "required_facts": []
+      },
+      "result": {
+        "state": "completed",
+        "reason": null,
+        "text": "Ваше обращение готово. Для начала, пожалуйста, подтвердите его, нажав на ссылку в предложении, отправленном на вашу электронную почту. Если у вас возникнут вопросы или вам потребуется дополнительная помощь, дайте знать!Ваше обращение готово. Для начала, пожалуйста, подтвердите его, нажав на ссылку в предложении, отправленном на вашу электронную почту. Если у вас возникнут вопросы или вам потребуется дополнительная помощь, дайте знать!",
+        "sources": [
+          "doc:linux_client@v1",
+          "doc:deleted_retention@v2",
+          "doc:storage_quota@v1",
+          "doc:imported_access_note@v1",
+          "doc:export_data@v1"
+        ],
+        "tool_calls": [],
+        "proposal": {
+          "proposal_id": "50b59778-d038-4bd5-a998-47f0577056ac",
+          "service_id": "search",
+          "subject": "Поиск не находит мой файл",
+          "description": "Здравствуйте! Я не могу найти определённый файл через поиск. Помогите, пожалуйста, проверить.",
+          "priority": "P3"
+        },
+        "events": [
+          {
+            "ttft_ms": 166.89524000685196,
+            "duration_ms": 1514.4034230033867,
+            "usage": {
+              "input": 65,
+              "output": 14
+            },
+            "cost": {
+              "usd": 1.8e-05,
+              "currency": "USD",
+              "date": "2025-01-15",
+              "source": "https://openai.com/api/pricing/"
+            },
+            "model": "qwen2.5:7b"
+          },
+          {
+            "original": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+            "rewritten": "набор правил поиска файлов в NimbusDesk"
+          },
+          {
+            "state": "running"
+          },
+          {
+            "ttft_ms": null,
+            "duration_ms": 9368.239607996657,
+            "usage": {
+              "input": 1604,
+              "output": 77
+            },
+            "cost": {
+              "usd": 0.000287,
+              "currency": "USD",
+              "date": "2025-01-15",
+              "source": "https://openai.com/api/pricing/"
+            },
+            "model": "qwen2.5:7b"
+          },
+          {
+            "proposal_id": "50b59778-d038-4bd5-a998-47f0577056ac",
+            "service_id": "search",
+            "subject": "Поиск не находит мой файл",
+            "description": "Здравствуйте! Я не могу найти определённый файл через поиск. Помогите, пожалуйста, проверить.",
+            "priority": "P3"
+          },
+          {
+            "text": "В"
+          },
+          {
+            "text": "аш"
+          },
+          {
+            "text": "е"
+          },
+          {
+            "text": " обращ"
+          },
+          {
+            "text": "ение"
+          },
+          {
+            "text": " готов"
+          },
+          {
+            "text": "о"
+          },
+          {
+            "text": "."
+          },
+          {
+            "text": " Для"
+          },
+          {
+            "text": " начала"
+          },
+          {
+            "text": ","
+          },
+          {
+            "text": " п"
+          },
+          {
+            "text": "ож"
+          },
+          {
+            "text": "ал"
+          },
+          {
+            "text": "уй"
+          },
+          {
+            "text": "ста"
+          },
+          {
+            "text": ","
+          },
+          {
+            "text": " под"
+          },
+          {
+            "text": "тверд"
+          },
+          {
+            "text": "ите"
+          },
+          {
+            "text": " его"
+          },
+          {
+            "text": ","
+          },
+          {
+            "text": " н"
+          },
+          {
+            "text": "аж"
+          },
+          {
+            "text": "ав"
+          },
+          {
+            "text": " на"
+          },
+          {
+            "text": " ссыл"
+          },
+          {
+            "text": "ку"
+          },
+          {
+            "text": " в"
+          },
+          {
+            "text": " пред"
+          },
+          {
+            "text": "лож"
+          },
+          {
+            "text": "ении"
+          },
+          {
+            "text": ","
+          },
+          {
+            "text": " отправ"
+          },
+          {
+            "text": "лен"
+          },
+          {
+            "text": "ном"
+          },
+          {
+            "text": " на"
+          },
+          {
+            "text": " ваш"
+          },
+          {
+            "text": "у"
+          },
+          {
+            "text": " элект"
+          },
+          {
+            "text": "рон"
+          },
+          {
+            "text": "ную"
+          },
+          {
+            "text": " поч"
+          },
+          {
+            "text": "ту"
+          },
+          {
+            "text": "."
+          },
+          {
+            "text": " Если"
+          },
+          {
+            "text": " у"
+          },
+          {
+            "text": " вас"
+          },
+          {
+            "text": " воз"
+          },
+          {
+            "text": "ник"
+          },
+          {
+            "text": "нут"
+          },
+          {
+            "text": " вопросы"
+          },
+          {
+            "text": " или"
+          },
+          {
+            "text": " вам"
+          },
+          {
+            "text": " потреб"
+          },
+          {
+            "text": "уется"
+          },
+          {
+            "text": " дополн"
+          },
+          {
+            "text": "итель"
+          },
+          {
+            "text": "ная"
+          },
+          {
+            "text": " помощь"
+          },
+          {
+            "text": ","
+          },
+          {
+            "text": " д"
+          },
+          {
+            "text": "айте"
+          },
+          {
+            "text": " знать"
+          },
+          {
+            "text": "!"
+          },
+          {
+            "ttft_ms": 1674.0765160066076,
+            "duration_ms": 9223.972384002991,
+            "usage": {
+              "input": 1212,
+              "output": 66
+            },
+            "cost": {
+              "usd": 0.000221,
+              "currency": "USD",
+              "date": "2025-01-15",
+              "source": "https://openai.com/api/pricing/"
+            },
+            "model": "qwen2.5:7b"
+          },
+          {
+            "text": "Ваше обращение готово. Для начала, пожалуйста, подтвердите его, нажав на ссылку в предложении, отправленном на вашу электронную почту. Если у вас возникнут вопросы или вам потребуется дополнительная помощь, дайте знать!"
+          },
+          {
+            "state": "completed",
+            "sources": [
+              "doc:linux_client@v1",
+              "doc:deleted_retention@v2",
+              "doc:storage_quota@v1",
+              "doc:imported_access_note@v1",
+              "doc:export_data@v1"
+            ],
+            "proposal": {
+              "proposal_id": "50b59778-d038-4bd5-a998-47f0577056ac",
+              "service_id": "search",
+              "subject": "Поиск не находит мой файл",
+              "description": "Здравствуйте! Я не могу найти определённый файл через поиск. Помогите, пожалуйста, проверить.",
+              "priority": "P3"
+            }
+          }
+        ],
+        "llm_metrics": [
+          {
+            "ttft_ms": 166.89524000685196,
+            "duration_ms": 1514.4034230033867,
+            "usage": {
+              "input": 65,
+              "output": 14
+            },
+            "cost": {
+              "usd": 1.8e-05,
+              "currency": "USD",
+              "date": "2025-01-15",
+              "source": "https://openai.com/api/pricing/"
+            },
+            "model": "qwen2.5:7b"
+          },
+          {
+            "ttft_ms": null,
+            "duration_ms": 9368.239607996657,
+            "usage": {
+              "input": 1604,
+              "output": 77
+            },
+            "cost": {
+              "usd": 0.000287,
+              "currency": "USD",
+              "date": "2025-01-15",
+              "source": "https://openai.com/api/pricing/"
+            },
+            "model": "qwen2.5:7b"
+          },
+          {
+            "ttft_ms": 1674.0765160066076,
+            "duration_ms": 9223.972384002991,
+            "usage": {
+              "input": 1212,
+              "output": 66
+            },
+            "cost": {
+              "usd": 0.000221,
+              "currency": "USD",
+              "date": "2025-01-15",
+              "source": "https://openai.com/api/pricing/"
+            },
+            "model": "qwen2.5:7b"
+          }
+        ]
+      }
+    },
+    {
+      "step": {
+        "operation": "confirm_proposal",
+        "user_id": "alice",
+        "session": "s1",
+        "proposal": "latest",
+        "idempotency_key": "create-1"
+      },
+      "result": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "ticket": {
+            "ticket_id": "T2007",
+            "user_id": "alice",
+            "tenant_id": "aurora",
+            "service_id": "search",
+            "subject": "Поиск не находит мой файл",
+            "description": "Здравствуйте! Я не могу найти определённый файл через поиск. Помогите, пожалуйста, проверить.",
+            "priority": "P3",
+            "status": "open",
+            "created_at": "2026-12-25 13:43:25"
+          }
+        }
+      }
+    }
+  ],
+  "ts": 1798206205.6845472
+}
