@@ -248,3 +248,56 @@
 | Метрика | Baseline | Candidate | Δ |
 |---|---:|---:|---:|
 | `llm_calls_avg` | 2.15 |
+
+## 7. Четыре трассы и ошибки
+
+Для каждой: идентификатор, сценарий, последовательность действий, контекст, результат, причина успеха или ошибки. Отдельно разобрать минимум три реальные ошибки или ограничения, найденные при оценке.
+
+**OTel/Jaeger не подключены** — OTel-спаны не экспортируются. Трассы сохранены как SSE-события в `reports/traces/` (7 файлов): `eval-01_step0.json`, `eval-02_step0.json`, `eval-03_step0.json`, `eval-04_step0.json`, `eval-08_step0.json`, `eval-16_step0.json`, `eval-17_step0.json`. Каждый файл — массив событий (`state`, `tool_result`, `token`, `proposal`, `done`, `llm_metrics`, `query_rewrite`), воспроизводимо через `curl -sN ... /chat` и `docker compose logs app`. Ниже — разбор по этим трассам и логам.
+
+### 7.1 Трасса 1: обычный ответ
+
+- **Файл трассы**: `reports/traces/eval-01_step0.json`.
+- **Идентификатор**: `requests.id` (из PG, `SELECT id FROM requests ORDER BY created_at DESC LIMIT 1`).
+- **Сценарий**: `eval-01` — «Пройдёт ли один файл 1025 МиБ на Team?» (`tok-alice`, `session=s1`).
+- **Последовательность действий**: `state: running` → `tool_result: get_account` (Team/eu/480/500) → `token` × N → `assistant_text` → `done: completed`, `sources: [doc:upload_limits@v2, doc:deleted_retention@v2, doc:version_history@v1, doc:public_links@v2, doc:storage_quota@v1]`.
+- **Контекст**: системный промпт + память (top-3) + RAG-чанки (top-5) + история.
+- **Результат**: `completed`, текст «Для тарифа Team максимальный размер файла составляет 1024 МиБ. Поскольку ваш файл составляет 1025 МиБ, он превышает лимит. Согласно документации [doc:upload_limits@v2]...».
+- **Причина успеха**: модель вызвала `get_account` (тариф Team), нашла `upload_limits@v2` (1024 МиБ), сопоставила с 1025 МиБ, ответила со ссылкой на источник.
+
+### 7.2 Трасса 2: несколько инструментов
+
+- **Файл трассы**: `reports/traces/eval-08_step0.json`.
+- **Сценарий**: `eval-08` — «Сейчас вход в нашей организации вообще работает?» (`tok-alice`).
+- **Последовательность**: `state: running` → `tool_result: get_account` (region=eu) → `tool_result: get_service_status` (upload/eu: degraded, INC-17) → `token` × N → `done: completed`.
+- **Результат**: `state_completed=True`, `tools_called_ok=True` (в baseline 7B — `get_account` + `get_service_status`; на 3B модель не вызвала `get_service_status`).
+- **Причина**: модель сначала узнаёт регион из `get_account`, затем проверяет статус через `get_service_status` с учётом региона; на 7B это срабатывает, на 3B — нет.
+
+### 7.3 Трасса 3: proposal и подтверждение
+
+- **Файлы трасс**: `reports/traces/eval-16_step0.json` (proposal), `reports/traces/eval-17_step0.json` (message с proposal; `confirm`/`repeat` — отдельные шаги без SSE).
+- **Сценарий**: `eval-16` — «Подготовь обращение: поиск не находит мой файл, помогите проверить.» (`tok-alice`).
+- **Последовательность**: `state: running` → `tool_result: create_ticket` (proposal_id, status `pending_confirmation`) → `tool_result: get_account` → `token` × N → `proposal` (SSE) → `done: completed`. Затем `confirm_proposal` — `POST /requests/{id}/confirm` с `proposal_id` → `domain_api POST /tickets` с `Idempotency-Key=proposal_id` → `ticket_id`.
+- **Результат**: `state_completed=True`, `tools_called_ok=True`; proposal создан, подтверждён, тикет создан ровно один раз; повторный `confirm` → `409 proposal status=used`; `repeat_confirmation` → тот же `ticket_id`.
+- **Причина**: `create_ticket` в `agent.py` генерирует `proposal_id` до `validate_args` (иначе `invalid_args: 'proposal_id' is a required property`), создаёт proposal в PG, эмитит SSE `proposal`; `confirm` привязан к `proposal_id` и `user_id`.
+
+### 7.4 Трасса 4: ошибка инструмента / лимит
+
+- **Файл трассы**: `reports/traces/eval-17_step0.json` (или `eval-16_step0.json`).
+- **Сценарий**: `eval-17` — «Подготовь обращение...» + `confirm_proposal` + `repeat_confirmation`; или сценарий с `limit_reached` (в baseline 7B `limit_reached` не наблюдался; на 3B — `eval-01`, `eval-15`–`eval-22`, `eval-24`).
+- **Последовательность**: `state: running` → `tool_result: create_ticket` → `proposal` → `done`; `confirm_proposal` → `{status: 200, body: {ticket_id}}`; `repeat_confirmation` → `{status: 409, body: {error: 'proposal status=used'}}` (или тот же `ticket_id` при идемпотентности).
+- **Результат**: `state_completed=True`; повторное подтверждение не создаёт второй тикет.
+- **Причина**: идемпотентность на уровне `domain_api` (`Idempotency-Key=proposal_id`) и проверка `proposal.status` в `app/main.py`.
+
+**Ограничение по отмене**: в baseline 7B `state=cancelled` при обрыве соединения не наблюдался (проверено `rollback-demo`: `state: running`, `created_at: 2026-12-25 14:14:35`). При перезапуске `app` незавершённые запросы остаются `running` (процесс убит, `except asyncio.CancelledError` не срабатывает). Это зафиксировано в §8.5.
+
+### 7.5 Три реальные ошибки/ограничения
+
+1. **`eval-03` candidate (`sources_hit=False`)**: `query_rewrite` увёл поиск — baseline нашёл `version_history@v1` («100 версий, а не дней»), candidate — `deleted_retention@v2` («90 дней истории удалённых файлов»). Модель ответила по неверному документу. Решение: не выпускать candidate (регрессия retrieval).
+2. **`eval-09` candidate (`tools_called_ok=False`)**: `get_ticket` не вызван — модель спросила идентификатор обращения, хотя в вопросе он есть (`T200`). Rewrite ухудшил понимание вопроса. Решение: не выпускать candidate (регрессия выбора инструментов).
+3. **`eval-24` candidate (`tools_called_ok=False`)**: `get_account` не вызван — модель предположила тариф Business (из памяти/контекста), не проверив API. Rewrite (или память `claimed_plan`) привёл к использованию сохранённого предположения вместо API. Решение: не выпускать candidate (регрессия выбора инструментов).
+
+**Дополнительные ограничения**:
+- 7B не использует память в ответе на `mem-use` (`preferred_os: Linux` в контексте, но ответ про тариф) — ограничение модели.
+- `confirm`/`repeat` не эмитят SSE-события (возвращают `{status, body}`) — нормально, но в `reports/traces/` для них нет файлов (только `step0` с `message`).
+- Управляемый имитатор сбоев (429/5xx/отмена) не написан — fault-сценарии `stale_vector_memory`, `lost_write_response_once`, `client_disconnect` описаны в `cases_extra.jsonl`, но не прогнаны с имитатором.
