@@ -298,7 +298,7 @@ docker compose exec -T app pytest -q tests/test_memory.py
 | `same_tool_repeat_limit=3` | `extra-01`, `extra-02`, `extra-11`, `extra-12` | `limit_reached` — модель повторяет `get_ticket`/`get_account` после `forbidden` |
 | `max_llm_calls_per_request=6` | не сработало | запросы укладываются в 1–2 шага |
 | `max_tool_calls=10` | не сработало | — |
-| `max_request_seconds=1800` | не сработало | запросы ~1m52s |
+| `max_request_seconds=1800` | не сработало | запросы ~0.5–4.4s на прогретых (p50 0.462s, §6); первый запрос после старта ~1m52s |
 | `max_input_tokens=12000` | **не enforced** | контекст не обрезается по токенам (ограничение) |
 | `max_concurrency=8` | только в `eval/load.py` | в `main.py` семафора нет (ограничение) |
 
@@ -344,8 +344,8 @@ asyncio.run(m())
 "
 # dialogs > 0, messages > 0
 ```
-**Откат candidate → baseline**:
 
+**Откат candidate → baseline**:
 ```bash
 sed -i 's/^CONFIG=.*/CONFIG=baseline/' .env
 docker compose up -d --force-recreate app && sleep 10
@@ -416,7 +416,7 @@ curl -s localhost:8000/health | python3 -c "import sys,json; print('config:', js
 - `make preflight` не оформлен; автоматическая проверка ограничена `make test`.
 
 **Производительность**:
-- Узкое место 1m52s в `main.py`/SSE не исследовано (прямой вызов LLM 0.18s, `rag` 0.09s, `memory` 0.03s, `get_account` 0.01s, `llm` 0.11s — сумма ~0.24s, а чат ~112s).
+- Первый запрос после старта `app` ~1m52s (загрузка модели в VRAM); на прогретых запросах p50 0.462s (`CONCURRENCY=1`), p95 2.486s; при `CONCURRENCY=4` p50 3.486s, при `8` — 4.419s (см. §6). Узкое место первого запроса — cold start Ollama, не `main.py`/SSE.
 - На GPU `qwen2.5:3b` — модель слабая для tool calls: `extra-01`, `extra-02`, `extra-05`, `extra-06`, `extra-11`, `extra-12` — `state=False` (вероятно `limit_reached`); для продакшена — модель сильнее (`qwen2.5:7b`, `gpt-4o-mini` через прокси) или дообучение на tool-use.
 
 **Безопасность**:
