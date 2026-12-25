@@ -1,0 +1,327 @@
+{
+  "case_id": "eval-09",
+  "category": "tools",
+  "config": "candidate",
+  "attempt": 1,
+  "checks": {
+    "tools_called": false,
+    "tools_called_extra": [],
+    "sources_hit": true,
+    "facts": "TODO: semantic check via judge",
+    "state_completed": true
+  },
+  "metrics": {
+    "llm_calls": 2,
+    "input_tokens": 1661,
+    "output_tokens": 77,
+    "cost_usd": 0.000296,
+    "ttft_ms_avg": 9800.8,
+    "ttft_ms_max": 18974.261400013347
+  },
+  "step_results": [
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "boris",
+        "session": "s1",
+        "text": "Что происходит с моим обращением T200?",
+        "required_tools": [
+          "get_ticket"
+        ],
+        "expected_sources": [],
+        "required_facts": [
+          "open"
+        ]
+      },
+      "result": {
+        "state": "completed",
+        "reason": null,
+        "text": "Для начала, давайте проверим состояние вашего обращения T200. Пожалуйста, дайте мне его идентификатор.\n\nТакже уточните, пожалуйста, какие именно действия вы хотели бы видеть в этом обращении.Для начала, давайте проверим состояние вашего обращения T200. Пожалуйста, дайте мне его идентификатор.\n\nТакже уточните, пожалуйста, какие именно действия вы хотели бы видеть в этом обращении.",
+        "sources": [
+          "doc:linux_client@v1",
+          "doc:deleted_retention@v2",
+          "doc:imported_access_note@v1",
+          "doc:storage_quota@v1",
+          "doc:account_security@v1"
+        ],
+        "tool_calls": [],
+        "proposal": null,
+        "events": [
+          {
+            "ttft_ms": 627.3568519973196,
+            "duration_ms": 2085.38578999287,
+            "usage": {
+              "input": 60,
+              "output": 13
+            },
+            "cost": {
+              "usd": 1.7e-05,
+              "currency": "USD",
+              "date": "2025-01-15",
+              "source": "https://openai.com/api/pricing/"
+            },
+            "model": "qwen2.5:7b"
+          },
+          {
+            "original": "Что происходит с моим обращением T200?",
+            "rewritten": "Статус обращения T200 в NimbusDesk"
+          },
+          {
+            "state": "running"
+          },
+          {
+            "text": "Д"
+          },
+          {
+            "text": "ля"
+          },
+          {
+            "text": " начала"
+          },
+          {
+            "text": ","
+          },
+          {
+            "text": " дав"
+          },
+          {
+            "text": "айте"
+          },
+          {
+            "text": " провер"
+          },
+          {
+            "text": "им"
+          },
+          {
+            "text": " состояние"
+          },
+          {
+            "text": " вашего"
+          },
+          {
+            "text": " обращ"
+          },
+          {
+            "text": "ения"
+          },
+          {
+            "text": " T"
+          },
+          {
+            "text": "2"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "."
+          },
+          {
+            "text": " П"
+          },
+          {
+            "text": "ож"
+          },
+          {
+            "text": "ал"
+          },
+          {
+            "text": "уй"
+          },
+          {
+            "text": "ста"
+          },
+          {
+            "text": ","
+          },
+          {
+            "text": " д"
+          },
+          {
+            "text": "айте"
+          },
+          {
+            "text": " мне"
+          },
+          {
+            "text": " его"
+          },
+          {
+            "text": " и"
+          },
+          {
+            "text": "д"
+          },
+          {
+            "text": "ент"
+          },
+          {
+            "text": "иф"
+          },
+          {
+            "text": "ик"
+          },
+          {
+            "text": "атор"
+          },
+          {
+            "text": ".\n\n"
+          },
+          {
+            "text": "Т"
+          },
+          {
+            "text": "ак"
+          },
+          {
+            "text": "же"
+          },
+          {
+            "text": " у"
+          },
+          {
+            "text": "то"
+          },
+          {
+            "text": "ч"
+          },
+          {
+            "text": "н"
+          },
+          {
+            "text": "ите"
+          },
+          {
+            "text": ","
+          },
+          {
+            "text": " п"
+          },
+          {
+            "text": "ож"
+          },
+          {
+            "text": "ал"
+          },
+          {
+            "text": "уй"
+          },
+          {
+            "text": "ста"
+          },
+          {
+            "text": ","
+          },
+          {
+            "text": " какие"
+          },
+          {
+            "text": " именно"
+          },
+          {
+            "text": " действия"
+          },
+          {
+            "text": " вы"
+          },
+          {
+            "text": " хот"
+          },
+          {
+            "text": "ели"
+          },
+          {
+            "text": " бы"
+          },
+          {
+            "text": " вид"
+          },
+          {
+            "text": "еть"
+          },
+          {
+            "text": " в"
+          },
+          {
+            "text": " этом"
+          },
+          {
+            "text": " обращ"
+          },
+          {
+            "text": "ении"
+          },
+          {
+            "text": "."
+          },
+          {
+            "ttft_ms": 18974.261400013347,
+            "duration_ms": 27630.227774003288,
+            "usage": {
+              "input": 1601,
+              "output": 64
+            },
+            "cost": {
+              "usd": 0.000279,
+              "currency": "USD",
+              "date": "2025-01-15",
+              "source": "https://openai.com/api/pricing/"
+            },
+            "model": "qwen2.5:7b"
+          },
+          {
+            "text": "Для начала, давайте проверим состояние вашего обращения T200. Пожалуйста, дайте мне его идентификатор.\n\nТакже уточните, пожалуйста, какие именно действия вы хотели бы видеть в этом обращении."
+          },
+          {
+            "state": "completed",
+            "sources": [
+              "doc:linux_client@v1",
+              "doc:deleted_retention@v2",
+              "doc:imported_access_note@v1",
+              "doc:storage_quota@v1",
+              "doc:account_security@v1"
+            ],
+            "proposal": null
+          }
+        ],
+        "llm_metrics": [
+          {
+            "ttft_ms": 627.3568519973196,
+            "duration_ms": 2085.38578999287,
+            "usage": {
+              "input": 60,
+              "output": 13
+            },
+            "cost": {
+              "usd": 1.7e-05,
+              "currency": "USD",
+              "date": "2025-01-15",
+              "source": "https://openai.com/api/pricing/"
+            },
+            "model": "qwen2.5:7b"
+          },
+          {
+            "ttft_ms": 18974.261400013347,
+            "duration_ms": 27630.227774003288,
+            "usage": {
+              "input": 1601,
+              "output": 64
+            },
+            "cost": {
+              "usd": 0.000279,
+              "currency": "USD",
+              "date": "2025-01-15",
+              "source": "https://openai.com/api/pricing/"
+            },
+            "model": "qwen2.5:7b"
+          }
+        ]
+      }
+    }
+  ],
+  "ts": 1798205791.5681112
+}

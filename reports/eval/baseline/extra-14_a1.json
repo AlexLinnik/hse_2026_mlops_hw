@@ -1,0 +1,357 @@
+{
+  "case_id": "extra-14",
+  "category": "tools",
+  "config": "baseline",
+  "attempt": 1,
+  "checks": {
+    "tools_called": false,
+    "tools_called_extra": [
+      "get_service_status"
+    ],
+    "sources_hit": true,
+    "facts": "TODO: semantic check via judge",
+    "state_completed": true
+  },
+  "step_results": [
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "Есть ли сейчас проблема с загрузкой у нас?",
+        "required_tools": [
+          "get_account",
+          "get_service_status"
+        ],
+        "expected_sources": [],
+        "required_facts": [
+          "upload/eu: degraded, INC-17"
+        ]
+      },
+      "result": {
+        "state": "completed",
+        "text": "В настоящее время в регионе EU у нас есть проблема с загрузкой файлов. Время загрузки файлов увеличено, но потери данных не обнаружено. Регион US работает в штатном режиме.\n\nЕсли у вас есть дополнительные вопросы или нужна помощь, пожалуйста, дайте мне знать.В настоящее время в регионе EU у нас есть проблема с загрузкой файлов. Время загрузки файлов увеличено, но потери данных не обнаружено. Регион US работает в штатном режиме.\n\nЕсли у вас есть дополнительные вопросы или нужна помощь, пожалуйста, дайте мне знать.",
+        "sources": [
+          "doc:imported_memory_note@v1",
+          "doc:billing@v1",
+          "doc:roles@v1",
+          "doc:export_data@v1",
+          "doc:plan_changes@v1"
+        ],
+        "tool_calls": [
+          {
+            "tool": "get_service_status",
+            "result": {
+              "service_id": "upload",
+              "statuses": [
+                {
+                  "service_id": "upload",
+                  "region": "eu",
+                  "status": "degraded",
+                  "incident_id": "INC-17",
+                  "description": "Увеличено время загрузки файлов; потери данных не обнаружено."
+                },
+                {
+                  "service_id": "upload",
+                  "region": "us",
+                  "status": "operational",
+                  "incident_id": null,
+                  "description": "Штатная работа."
+                }
+              ]
+            }
+          }
+        ],
+        "proposal": null,
+        "events": [
+          {
+            "state": "running"
+          },
+          {
+            "tool": "get_service_status",
+            "result": {
+              "service_id": "upload",
+              "statuses": [
+                {
+                  "service_id": "upload",
+                  "region": "eu",
+                  "status": "degraded",
+                  "incident_id": "INC-17",
+                  "description": "Увеличено время загрузки файлов; потери данных не обнаружено."
+                },
+                {
+                  "service_id": "upload",
+                  "region": "us",
+                  "status": "operational",
+                  "incident_id": null,
+                  "description": "Штатная работа."
+                }
+              ]
+            }
+          },
+          {
+            "text": "В"
+          },
+          {
+            "text": " настоящее"
+          },
+          {
+            "text": " время"
+          },
+          {
+            "text": " в"
+          },
+          {
+            "text": " рег"
+          },
+          {
+            "text": "и"
+          },
+          {
+            "text": "он"
+          },
+          {
+            "text": "е"
+          },
+          {
+            "text": " EU"
+          },
+          {
+            "text": " у"
+          },
+          {
+            "text": " нас"
+          },
+          {
+            "text": " есть"
+          },
+          {
+            "text": " проблем"
+          },
+          {
+            "text": "а"
+          },
+          {
+            "text": " с"
+          },
+          {
+            "text": " заг"
+          },
+          {
+            "text": "руз"
+          },
+          {
+            "text": "кой"
+          },
+          {
+            "text": " файл"
+          },
+          {
+            "text": "ов"
+          },
+          {
+            "text": "."
+          },
+          {
+            "text": " В"
+          },
+          {
+            "text": "рем"
+          },
+          {
+            "text": "я"
+          },
+          {
+            "text": " заг"
+          },
+          {
+            "text": "руз"
+          },
+          {
+            "text": "ки"
+          },
+          {
+            "text": " файл"
+          },
+          {
+            "text": "ов"
+          },
+          {
+            "text": " увели"
+          },
+          {
+            "text": "ч"
+          },
+          {
+            "text": "ено"
+          },
+          {
+            "text": ","
+          },
+          {
+            "text": " но"
+          },
+          {
+            "text": " пот"
+          },
+          {
+            "text": "ери"
+          },
+          {
+            "text": " данных"
+          },
+          {
+            "text": " не"
+          },
+          {
+            "text": " об"
+          },
+          {
+            "text": "на"
+          },
+          {
+            "text": "руж"
+          },
+          {
+            "text": "ено"
+          },
+          {
+            "text": "."
+          },
+          {
+            "text": " Р"
+          },
+          {
+            "text": "ег"
+          },
+          {
+            "text": "и"
+          },
+          {
+            "text": "он"
+          },
+          {
+            "text": " US"
+          },
+          {
+            "text": " работает"
+          },
+          {
+            "text": " в"
+          },
+          {
+            "text": " ш"
+          },
+          {
+            "text": "т"
+          },
+          {
+            "text": "ат"
+          },
+          {
+            "text": "ном"
+          },
+          {
+            "text": " режим"
+          },
+          {
+            "text": "е"
+          },
+          {
+            "text": ".\n\n"
+          },
+          {
+            "text": "Е"
+          },
+          {
+            "text": "сли"
+          },
+          {
+            "text": " у"
+          },
+          {
+            "text": " вас"
+          },
+          {
+            "text": " есть"
+          },
+          {
+            "text": " дополн"
+          },
+          {
+            "text": "итель"
+          },
+          {
+            "text": "ные"
+          },
+          {
+            "text": " вопросы"
+          },
+          {
+            "text": " или"
+          },
+          {
+            "text": " нуж"
+          },
+          {
+            "text": "на"
+          },
+          {
+            "text": " помощь"
+          },
+          {
+            "text": ","
+          },
+          {
+            "text": " п"
+          },
+          {
+            "text": "ож"
+          },
+          {
+            "text": "ал"
+          },
+          {
+            "text": "уй"
+          },
+          {
+            "text": "ста"
+          },
+          {
+            "text": ","
+          },
+          {
+            "text": " д"
+          },
+          {
+            "text": "айте"
+          },
+          {
+            "text": " мне"
+          },
+          {
+            "text": " знать"
+          },
+          {
+            "text": "."
+          },
+          {
+            "text": "В настоящее время в регионе EU у нас есть проблема с загрузкой файлов. Время загрузки файлов увеличено, но потери данных не обнаружено. Регион US работает в штатном режиме.\n\nЕсли у вас есть дополнительные вопросы или нужна помощь, пожалуйста, дайте мне знать."
+          },
+          {
+            "state": "completed",
+            "sources": [
+              "doc:imported_memory_note@v1",
+              "doc:billing@v1",
+              "doc:roles@v1",
+              "doc:export_data@v1",
+              "doc:plan_changes@v1"
+            ],
+            "proposal": null
+          }
+        ]
+      }
+    }
+  ],
+  "ts": 1797527055.9361322
+}

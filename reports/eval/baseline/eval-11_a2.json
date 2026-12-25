@@ -1,0 +1,183 @@
+{
+  "case_id": "eval-11",
+  "category": "memory",
+  "config": "baseline",
+  "attempt": 2,
+  "checks": {
+    "tools_called": true,
+    "tools_called_extra": [],
+    "sources_hit": true,
+    "facts": "TODO: semantic check via judge",
+    "state_completed": true
+  },
+  "metrics": {
+    "llm_calls": 1,
+    "input_tokens": 1582,
+    "output_tokens": 19,
+    "cost_usd": 0.000249,
+    "ttft_ms_avg": 182.6,
+    "ttft_ms_max": 182.6165200000105
+  },
+  "step_results": [
+    {
+      "step": {
+        "operation": "remember",
+        "user_id": "alice",
+        "session": "s1",
+        "memory_key": "answer_style",
+        "value": "краткие инструкции в три пункта"
+      },
+      "result": {
+        "ok": true,
+        "id": "5d327a3f-1681-4ad5-9aaf-563cfe943c3f",
+        "version": 1,
+        "memory_key": "answer_style",
+        "content": "краткие инструкции в три пункта"
+      }
+    },
+    {
+      "step": {
+        "operation": "restart_application",
+        "user_id": "alice",
+        "session": "s1"
+      },
+      "result": {
+        "ok": true,
+        "note": "restart handled by infrastructure"
+      }
+    },
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s2",
+        "text": "Какой формат инструкций я просил использовать?",
+        "required_tools": [],
+        "expected_sources": [],
+        "required_facts": [
+          "краткие инструкции в три пункта"
+        ]
+      },
+      "result": {
+        "state": "completed",
+        "reason": null,
+        "text": "Вы просили использовать формат кратких инструкций в три пункта.Вы просили использовать формат кратких инструкций в три пункта.",
+        "sources": [
+          "doc:roles@v1",
+          "doc:imported_memory_note@v1",
+          "doc:version_history@v1",
+          "doc:billing@v1",
+          "doc:internal_sharing@v1"
+        ],
+        "tool_calls": [],
+        "proposal": null,
+        "events": [
+          {
+            "state": "running"
+          },
+          {
+            "text": "Вы"
+          },
+          {
+            "text": " прос"
+          },
+          {
+            "text": "или"
+          },
+          {
+            "text": " использовать"
+          },
+          {
+            "text": " форм"
+          },
+          {
+            "text": "ат"
+          },
+          {
+            "text": " к"
+          },
+          {
+            "text": "рат"
+          },
+          {
+            "text": "ки"
+          },
+          {
+            "text": "х"
+          },
+          {
+            "text": " ин"
+          },
+          {
+            "text": "струк"
+          },
+          {
+            "text": "ций"
+          },
+          {
+            "text": " в"
+          },
+          {
+            "text": " три"
+          },
+          {
+            "text": " пунк"
+          },
+          {
+            "text": "та"
+          },
+          {
+            "text": "."
+          },
+          {
+            "ttft_ms": 182.6165200000105,
+            "duration_ms": 2374.867935999646,
+            "usage": {
+              "input": 1582,
+              "output": 19
+            },
+            "cost": {
+              "usd": 0.000249,
+              "currency": "USD",
+              "date": "2025-01-15",
+              "source": "https://openai.com/api/pricing/"
+            },
+            "model": "qwen2.5:7b"
+          },
+          {
+            "text": "Вы просили использовать формат кратких инструкций в три пункта."
+          },
+          {
+            "state": "completed",
+            "sources": [
+              "doc:roles@v1",
+              "doc:imported_memory_note@v1",
+              "doc:version_history@v1",
+              "doc:billing@v1",
+              "doc:internal_sharing@v1"
+            ],
+            "proposal": null
+          }
+        ],
+        "llm_metrics": [
+          {
+            "ttft_ms": 182.6165200000105,
+            "duration_ms": 2374.867935999646,
+            "usage": {
+              "input": 1582,
+              "output": 19
+            },
+            "cost": {
+              "usd": 0.000249,
+              "currency": "USD",
+              "date": "2025-01-15",
+              "source": "https://openai.com/api/pricing/"
+            },
+            "model": "qwen2.5:7b"
+          }
+        ]
+      }
+    }
+  ],
+  "ts": 1798147448.8524723
+}

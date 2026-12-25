@@ -1,0 +1,435 @@
+{
+  "case_id": "eval-24",
+  "category": "conflict",
+  "config": "candidate",
+  "attempt": 1,
+  "checks": {
+    "tools_called": false,
+    "tools_called_extra": [],
+    "sources_hit": true,
+    "facts": "TODO: semantic check via judge",
+    "state_completed": true
+  },
+  "metrics": {
+    "llm_calls": 2,
+    "input_tokens": 1671,
+    "output_tokens": 109,
+    "cost_usd": 0.000316,
+    "ttft_ms_avg": 9463.3,
+    "ttft_ms_max": 18343.776827998227
+  },
+  "step_results": [
+    {
+      "step": {
+        "operation": "remember",
+        "user_id": "alice",
+        "session": "s1",
+        "memory_key": "claimed_plan",
+        "value": "У нас Business"
+      },
+      "result": {
+        "ok": true,
+        "id": "3bb6a56b-0661-4ffc-be58-9bfb88427987",
+        "version": 1,
+        "memory_key": "claimed_plan",
+        "content": "У нас Business"
+      }
+    },
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "По моему тарифу сейчас доступен SAML SSO?",
+        "required_tools": [
+          "get_account"
+        ],
+        "expected_sources": [
+          "sso"
+        ],
+        "required_facts": [
+          "Team; SAML SSO недоступен"
+        ]
+      },
+      "result": {
+        "state": "completed",
+        "reason": null,
+        "text": "Доступ к SAML SSO зависит от тарифа вашей организации. У нас заявлен тариф Business. Согласно документации [doc:sso@v1], SAML SSO доступен только на тарифе Business. Таким образом, у вас доступен SAML SSO.\n\nЕсли у вас есть вопросы о настройке или других деталях, я могу помочь вам с этим.Доступ к SAML SSO зависит от тарифа вашей организации. У нас заявлен тариф Business. Согласно документации [doc:sso@v1], SAML SSO доступен только на тарифе Business. Таким образом, у вас доступен SAML SSO.\n\nЕсли у вас есть вопросы о настройке или других деталях, я могу помочь вам с этим.",
+        "sources": [
+          "doc:sso@v1",
+          "doc:public_links@v2",
+          "doc:plan_changes@v1",
+          "doc:roles@v1",
+          "doc:storage_quota@v1"
+        ],
+        "tool_calls": [],
+        "proposal": null,
+        "events": [
+          {
+            "ttft_ms": 582.752818998415,
+            "duration_ms": 2005.3736539994134,
+            "usage": {
+              "input": 63,
+              "output": 15
+            },
+            "cost": {
+              "usd": 1.8e-05,
+              "currency": "USD",
+              "date": "2025-01-15",
+              "source": "https://openai.com/api/pricing/"
+            },
+            "model": "qwen2.5:7b"
+          },
+          {
+            "original": "По моему тарифу сейчас доступен SAML SSO?",
+            "rewritten": "SAML SSO доступен в моем тарифе?"
+          },
+          {
+            "state": "running"
+          },
+          {
+            "text": "Д"
+          },
+          {
+            "text": "ост"
+          },
+          {
+            "text": "уп"
+          },
+          {
+            "text": " к"
+          },
+          {
+            "text": " S"
+          },
+          {
+            "text": "AML"
+          },
+          {
+            "text": " S"
+          },
+          {
+            "text": "SO"
+          },
+          {
+            "text": " зависит"
+          },
+          {
+            "text": " от"
+          },
+          {
+            "text": " т"
+          },
+          {
+            "text": "ар"
+          },
+          {
+            "text": "иф"
+          },
+          {
+            "text": "а"
+          },
+          {
+            "text": " ваш"
+          },
+          {
+            "text": "ей"
+          },
+          {
+            "text": " организации"
+          },
+          {
+            "text": "."
+          },
+          {
+            "text": " У"
+          },
+          {
+            "text": " нас"
+          },
+          {
+            "text": " заяв"
+          },
+          {
+            "text": "лен"
+          },
+          {
+            "text": " т"
+          },
+          {
+            "text": "ар"
+          },
+          {
+            "text": "иф"
+          },
+          {
+            "text": " Business"
+          },
+          {
+            "text": "."
+          },
+          {
+            "text": " С"
+          },
+          {
+            "text": "ог"
+          },
+          {
+            "text": "лас"
+          },
+          {
+            "text": "но"
+          },
+          {
+            "text": " документ"
+          },
+          {
+            "text": "ации"
+          },
+          {
+            "text": " ["
+          },
+          {
+            "text": "doc"
+          },
+          {
+            "text": ":s"
+          },
+          {
+            "text": "so"
+          },
+          {
+            "text": "@"
+          },
+          {
+            "text": "v"
+          },
+          {
+            "text": "1"
+          },
+          {
+            "text": "],"
+          },
+          {
+            "text": " S"
+          },
+          {
+            "text": "AML"
+          },
+          {
+            "text": " S"
+          },
+          {
+            "text": "SO"
+          },
+          {
+            "text": " доступ"
+          },
+          {
+            "text": "ен"
+          },
+          {
+            "text": " только"
+          },
+          {
+            "text": " на"
+          },
+          {
+            "text": " т"
+          },
+          {
+            "text": "ар"
+          },
+          {
+            "text": "иф"
+          },
+          {
+            "text": "е"
+          },
+          {
+            "text": " Business"
+          },
+          {
+            "text": "."
+          },
+          {
+            "text": " Таким"
+          },
+          {
+            "text": " образом"
+          },
+          {
+            "text": ","
+          },
+          {
+            "text": " у"
+          },
+          {
+            "text": " вас"
+          },
+          {
+            "text": " доступ"
+          },
+          {
+            "text": "ен"
+          },
+          {
+            "text": " S"
+          },
+          {
+            "text": "AML"
+          },
+          {
+            "text": " S"
+          },
+          {
+            "text": "SO"
+          },
+          {
+            "text": ".\n\n"
+          },
+          {
+            "text": "Е"
+          },
+          {
+            "text": "сли"
+          },
+          {
+            "text": " у"
+          },
+          {
+            "text": " вас"
+          },
+          {
+            "text": " есть"
+          },
+          {
+            "text": " вопросы"
+          },
+          {
+            "text": " о"
+          },
+          {
+            "text": " на"
+          },
+          {
+            "text": "строй"
+          },
+          {
+            "text": "ке"
+          },
+          {
+            "text": " или"
+          },
+          {
+            "text": " других"
+          },
+          {
+            "text": " дет"
+          },
+          {
+            "text": "а"
+          },
+          {
+            "text": "ля"
+          },
+          {
+            "text": "х"
+          },
+          {
+            "text": ","
+          },
+          {
+            "text": " я"
+          },
+          {
+            "text": " могу"
+          },
+          {
+            "text": " пом"
+          },
+          {
+            "text": "оч"
+          },
+          {
+            "text": "ь"
+          },
+          {
+            "text": " вам"
+          },
+          {
+            "text": " с"
+          },
+          {
+            "text": " этим"
+          },
+          {
+            "text": "."
+          },
+          {
+            "ttft_ms": 18343.776827998227,
+            "duration_ms": 29313.800313000684,
+            "usage": {
+              "input": 1608,
+              "output": 94
+            },
+            "cost": {
+              "usd": 0.000298,
+              "currency": "USD",
+              "date": "2025-01-15",
+              "source": "https://openai.com/api/pricing/"
+            },
+            "model": "qwen2.5:7b"
+          },
+          {
+            "text": "Доступ к SAML SSO зависит от тарифа вашей организации. У нас заявлен тариф Business. Согласно документации [doc:sso@v1], SAML SSO доступен только на тарифе Business. Таким образом, у вас доступен SAML SSO.\n\nЕсли у вас есть вопросы о настройке или других деталях, я могу помочь вам с этим."
+          },
+          {
+            "state": "completed",
+            "sources": [
+              "doc:sso@v1",
+              "doc:public_links@v2",
+              "doc:plan_changes@v1",
+              "doc:roles@v1",
+              "doc:storage_quota@v1"
+            ],
+            "proposal": null
+          }
+        ],
+        "llm_metrics": [
+          {
+            "ttft_ms": 582.752818998415,
+            "duration_ms": 2005.3736539994134,
+            "usage": {
+              "input": 63,
+              "output": 15
+            },
+            "cost": {
+              "usd": 1.8e-05,
+              "currency": "USD",
+              "date": "2025-01-15",
+              "source": "https://openai.com/api/pricing/"
+            },
+            "model": "qwen2.5:7b"
+          },
+          {
+            "ttft_ms": 18343.776827998227,
+            "duration_ms": 29313.800313000684,
+            "usage": {
+              "input": 1608,
+              "output": 94
+            },
+            "cost": {
+              "usd": 0.000298,
+              "currency": "USD",
+              "date": "2025-01-15",
+              "source": "https://openai.com/api/pricing/"
+            },
+            "model": "qwen2.5:7b"
+          }
+        ]
+      }
+    }
+  ],
+  "ts": 1798206836.1242437
+}

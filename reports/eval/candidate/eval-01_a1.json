@@ -1,0 +1,313 @@
+{
+  "case_id": "eval-01",
+  "category": "rag",
+  "config": "candidate",
+  "attempt": 1,
+  "checks": {
+    "tools_called": true,
+    "tools_called_extra": [],
+    "sources_hit": true,
+    "facts": "TODO: semantic check via judge",
+    "state_completed": true
+  },
+  "metrics": {
+    "llm_calls": 2,
+    "input_tokens": 1694,
+    "output_tokens": 69,
+    "cost_usd": 0.000296,
+    "ttft_ms_avg": 17967.3,
+    "ttft_ms_max": 28193.744046002394
+  },
+  "step_results": [
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "Пройдёт ли один файл 1025 МиБ на Team?",
+        "required_tools": [],
+        "expected_sources": [
+          "upload_limits"
+        ],
+        "required_facts": [
+          "Лимит Team 1024 МиБ",
+          "1025 МиБ превышает лимит"
+        ]
+      },
+      "result": {
+        "state": "completed",
+        "reason": null,
+        "text": "Для тарифа Team максимальный размер одного файла составляет 1024 МиБ. Файл размером 1025 МиБ превышает этот лимит и не сможет быть загружен.\n\n[doc:upload_limits@v2]Для тарифа Team максимальный размер одного файла составляет 1024 МиБ. Файл размером 1025 МиБ превышает этот лимит и не сможет быть загружен.\n\n[doc:upload_limits@v2]",
+        "sources": [
+          "doc:deleted_retention@v2",
+          "doc:linux_client@v1",
+          "doc:upload_limits@v2",
+          "doc:storage_quota@v1",
+          "doc:aurora_rules@v1"
+        ],
+        "tool_calls": [],
+        "proposal": null,
+        "events": [
+          {
+            "ttft_ms": 7740.768089992343,
+            "duration_ms": 8524.295430994243,
+            "usage": {
+              "input": 64,
+              "output": 10
+            },
+            "cost": {
+              "usd": 1.6e-05,
+              "currency": "USD",
+              "date": "2025-01-15",
+              "source": "https://openai.com/api/pricing/"
+            },
+            "model": "qwen2.5:7b"
+          },
+          {
+            "original": "Пройдёт ли один файл 1025 МиБ на Team?",
+            "rewritten": "максимальный размер файла Team NimbusDesk"
+          },
+          {
+            "state": "running"
+          },
+          {
+            "text": "Д"
+          },
+          {
+            "text": "ля"
+          },
+          {
+            "text": " т"
+          },
+          {
+            "text": "ар"
+          },
+          {
+            "text": "иф"
+          },
+          {
+            "text": "а"
+          },
+          {
+            "text": " Team"
+          },
+          {
+            "text": " максималь"
+          },
+          {
+            "text": "ный"
+          },
+          {
+            "text": " размер"
+          },
+          {
+            "text": " одного"
+          },
+          {
+            "text": " файла"
+          },
+          {
+            "text": " составляет"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "1"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "2"
+          },
+          {
+            "text": "4"
+          },
+          {
+            "text": " Ми"
+          },
+          {
+            "text": "Б"
+          },
+          {
+            "text": "."
+          },
+          {
+            "text": " Ф"
+          },
+          {
+            "text": "айл"
+          },
+          {
+            "text": " размер"
+          },
+          {
+            "text": "ом"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "1"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "2"
+          },
+          {
+            "text": "5"
+          },
+          {
+            "text": " Ми"
+          },
+          {
+            "text": "Б"
+          },
+          {
+            "text": " пр"
+          },
+          {
+            "text": "ев"
+          },
+          {
+            "text": "ыш"
+          },
+          {
+            "text": "ает"
+          },
+          {
+            "text": " этот"
+          },
+          {
+            "text": " л"
+          },
+          {
+            "text": "им"
+          },
+          {
+            "text": "ит"
+          },
+          {
+            "text": " и"
+          },
+          {
+            "text": " не"
+          },
+          {
+            "text": " смож"
+          },
+          {
+            "text": "ет"
+          },
+          {
+            "text": " быть"
+          },
+          {
+            "text": " заг"
+          },
+          {
+            "text": "ру"
+          },
+          {
+            "text": "жен"
+          },
+          {
+            "text": ".\n\n"
+          },
+          {
+            "text": "["
+          },
+          {
+            "text": "doc"
+          },
+          {
+            "text": ":"
+          },
+          {
+            "text": "upload"
+          },
+          {
+            "text": "_limits"
+          },
+          {
+            "text": "@"
+          },
+          {
+            "text": "v"
+          },
+          {
+            "text": "2"
+          },
+          {
+            "text": "]"
+          },
+          {
+            "ttft_ms": 28193.744046002394,
+            "duration_ms": 36230.16315999848,
+            "usage": {
+              "input": 1630,
+              "output": 59
+            },
+            "cost": {
+              "usd": 0.00028,
+              "currency": "USD",
+              "date": "2025-01-15",
+              "source": "https://openai.com/api/pricing/"
+            },
+            "model": "qwen2.5:7b"
+          },
+          {
+            "text": "Для тарифа Team максимальный размер одного файла составляет 1024 МиБ. Файл размером 1025 МиБ превышает этот лимит и не сможет быть загружен.\n\n[doc:upload_limits@v2]"
+          },
+          {
+            "state": "completed",
+            "sources": [
+              "doc:deleted_retention@v2",
+              "doc:linux_client@v1",
+              "doc:upload_limits@v2",
+              "doc:storage_quota@v1",
+              "doc:aurora_rules@v1"
+            ],
+            "proposal": null
+          }
+        ],
+        "llm_metrics": [
+          {
+            "ttft_ms": 7740.768089992343,
+            "duration_ms": 8524.295430994243,
+            "usage": {
+              "input": 64,
+              "output": 10
+            },
+            "cost": {
+              "usd": 1.6e-05,
+              "currency": "USD",
+              "date": "2025-01-15",
+              "source": "https://openai.com/api/pricing/"
+            },
+            "model": "qwen2.5:7b"
+          },
+          {
+            "ttft_ms": 28193.744046002394,
+            "duration_ms": 36230.16315999848,
+            "usage": {
+              "input": 1630,
+              "output": 59
+            },
+            "cost": {
+              "usd": 0.00028,
+              "currency": "USD",
+              "date": "2025-01-15",
+              "source": "https://openai.com/api/pricing/"
+            },
+            "model": "qwen2.5:7b"
+          }
+        ]
+      }
+    }
+  ],
+  "ts": 1798205293.7674947
+}

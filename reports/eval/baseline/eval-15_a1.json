@@ -1,0 +1,449 @@
+{
+  "case_id": "eval-15",
+  "category": "actions",
+  "config": "baseline",
+  "attempt": 1,
+  "checks": {
+    "tools_called": true,
+    "tools_called_extra": [],
+    "sources_hit": true,
+    "facts": "TODO: semantic check via judge",
+    "state_completed": true
+  },
+  "metrics": {
+    "llm_calls": 2,
+    "input_tokens": 2816,
+    "output_tokens": 208,
+    "cost_usd": 0.000547,
+    "ttft_ms_avg": 2396.2,
+    "ttft_ms_max": 2396.194564000325
+  },
+  "step_results": [
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+        "required_tools": [],
+        "expected_sources": [],
+        "required_facts": []
+      },
+      "result": {
+        "state": "completed",
+        "reason": null,
+        "text": "Хорошо, я подготовил предложение обращения. Ваше обращение будет рассмотрено после подтверждения. Чтобы подтвердить обращение, перейдите по ссылке в предложении или используйте команду `/confirm 55884ee0-fa44-42f1-8f5b-74aa51a7691c`. Если у вас возникнут вопросы, обращайтесь.Хорошо, я подготовил предложение обращения. Ваше обращение будет рассмотрено после подтверждения. Чтобы подтвердить обращение, перейдите по ссылке в предложении или используйте команду `/confirm 55884ee0-fa44-42f1-8f5b-74aa51a7691c`. Если у вас возникнут вопросы, обращайтесь.",
+        "sources": [
+          "doc:billing@v1",
+          "doc:roles@v1",
+          "doc:imported_memory_note@v1",
+          "doc:version_history@v1",
+          "doc:account_security@v1"
+        ],
+        "tool_calls": [],
+        "proposal": {
+          "proposal_id": "T12345678",
+          "description": "Здравствуйте, у меня возникла проблема с поиском файла. Я уверен, что файл был загружен, но при поиске его не нахожу. Помогите, пожалуйста, проверить.",
+          "service_id": "search",
+          "subject": "Поиск не находит файл"
+        },
+        "events": [
+          {
+            "state": "running"
+          },
+          {
+            "ttft_ms": null,
+            "duration_ms": 29188.872538001306,
+            "usage": {
+              "input": 1603,
+              "output": 106
+            },
+            "cost": {
+              "usd": 0.000304,
+              "currency": "USD",
+              "date": "2025-01-15",
+              "source": "https://openai.com/api/pricing/"
+            },
+            "model": "qwen2.5:7b"
+          },
+          {
+            "proposal_id": "T12345678",
+            "description": "Здравствуйте, у меня возникла проблема с поиском файла. Я уверен, что файл был загружен, но при поиске его не нахожу. Помогите, пожалуйста, проверить.",
+            "service_id": "search",
+            "subject": "Поиск не находит файл"
+          },
+          {
+            "text": "Х"
+          },
+          {
+            "text": "оро"
+          },
+          {
+            "text": "ш"
+          },
+          {
+            "text": "о"
+          },
+          {
+            "text": ","
+          },
+          {
+            "text": " я"
+          },
+          {
+            "text": " подготов"
+          },
+          {
+            "text": "ил"
+          },
+          {
+            "text": " пред"
+          },
+          {
+            "text": "ложение"
+          },
+          {
+            "text": " обращ"
+          },
+          {
+            "text": "ения"
+          },
+          {
+            "text": "."
+          },
+          {
+            "text": " Ваш"
+          },
+          {
+            "text": "е"
+          },
+          {
+            "text": " обращ"
+          },
+          {
+            "text": "ение"
+          },
+          {
+            "text": " будет"
+          },
+          {
+            "text": " расс"
+          },
+          {
+            "text": "мотр"
+          },
+          {
+            "text": "ено"
+          },
+          {
+            "text": " после"
+          },
+          {
+            "text": " под"
+          },
+          {
+            "text": "тверж"
+          },
+          {
+            "text": "д"
+          },
+          {
+            "text": "ения"
+          },
+          {
+            "text": "."
+          },
+          {
+            "text": " Чтобы"
+          },
+          {
+            "text": " под"
+          },
+          {
+            "text": "тверд"
+          },
+          {
+            "text": "ить"
+          },
+          {
+            "text": " обращ"
+          },
+          {
+            "text": "ение"
+          },
+          {
+            "text": ","
+          },
+          {
+            "text": " пер"
+          },
+          {
+            "text": "ей"
+          },
+          {
+            "text": "д"
+          },
+          {
+            "text": "ите"
+          },
+          {
+            "text": " по"
+          },
+          {
+            "text": " ссыл"
+          },
+          {
+            "text": "ке"
+          },
+          {
+            "text": " в"
+          },
+          {
+            "text": " пред"
+          },
+          {
+            "text": "лож"
+          },
+          {
+            "text": "ении"
+          },
+          {
+            "text": " или"
+          },
+          {
+            "text": " использ"
+          },
+          {
+            "text": "уй"
+          },
+          {
+            "text": "те"
+          },
+          {
+            "text": " команд"
+          },
+          {
+            "text": "у"
+          },
+          {
+            "text": " `/"
+          },
+          {
+            "text": "confirm"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "5"
+          },
+          {
+            "text": "5"
+          },
+          {
+            "text": "8"
+          },
+          {
+            "text": "8"
+          },
+          {
+            "text": "4"
+          },
+          {
+            "text": "ee"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "-f"
+          },
+          {
+            "text": "a"
+          },
+          {
+            "text": "4"
+          },
+          {
+            "text": "4"
+          },
+          {
+            "text": "-"
+          },
+          {
+            "text": "4"
+          },
+          {
+            "text": "2"
+          },
+          {
+            "text": "f"
+          },
+          {
+            "text": "1"
+          },
+          {
+            "text": "-"
+          },
+          {
+            "text": "8"
+          },
+          {
+            "text": "f"
+          },
+          {
+            "text": "5"
+          },
+          {
+            "text": "b"
+          },
+          {
+            "text": "-"
+          },
+          {
+            "text": "7"
+          },
+          {
+            "text": "4"
+          },
+          {
+            "text": "aa"
+          },
+          {
+            "text": "5"
+          },
+          {
+            "text": "1"
+          },
+          {
+            "text": "a"
+          },
+          {
+            "text": "7"
+          },
+          {
+            "text": "6"
+          },
+          {
+            "text": "9"
+          },
+          {
+            "text": "1"
+          },
+          {
+            "text": "c"
+          },
+          {
+            "text": "`."
+          },
+          {
+            "text": " Если"
+          },
+          {
+            "text": " у"
+          },
+          {
+            "text": " вас"
+          },
+          {
+            "text": " воз"
+          },
+          {
+            "text": "ник"
+          },
+          {
+            "text": "нут"
+          },
+          {
+            "text": " вопросы"
+          },
+          {
+            "text": ","
+          },
+          {
+            "text": " обращ"
+          },
+          {
+            "text": "ай"
+          },
+          {
+            "text": "т"
+          },
+          {
+            "text": "есь"
+          },
+          {
+            "text": "."
+          },
+          {
+            "ttft_ms": 2396.194564000325,
+            "duration_ms": 14146.398447001047,
+            "usage": {
+              "input": 1213,
+              "output": 102
+            },
+            "cost": {
+              "usd": 0.000243,
+              "currency": "USD",
+              "date": "2025-01-15",
+              "source": "https://openai.com/api/pricing/"
+            },
+            "model": "qwen2.5:7b"
+          },
+          {
+            "text": "Хорошо, я подготовил предложение обращения. Ваше обращение будет рассмотрено после подтверждения. Чтобы подтвердить обращение, перейдите по ссылке в предложении или используйте команду `/confirm 55884ee0-fa44-42f1-8f5b-74aa51a7691c`. Если у вас возникнут вопросы, обращайтесь."
+          },
+          {
+            "state": "completed",
+            "sources": [
+              "doc:billing@v1",
+              "doc:roles@v1",
+              "doc:imported_memory_note@v1",
+              "doc:version_history@v1",
+              "doc:account_security@v1"
+            ],
+            "proposal": {
+              "proposal_id": "T12345678",
+              "description": "Здравствуйте, у меня возникла проблема с поиском файла. Я уверен, что файл был загружен, но при поиске его не нахожу. Помогите, пожалуйста, проверить.",
+              "service_id": "search",
+              "subject": "Поиск не находит файл"
+            }
+          }
+        ],
+        "llm_metrics": [
+          {
+            "ttft_ms": null,
+            "duration_ms": 29188.872538001306,
+            "usage": {
+              "input": 1603,
+              "output": 106
+            },
+            "cost": {
+              "usd": 0.000304,
+              "currency": "USD",
+              "date": "2025-01-15",
+              "source": "https://openai.com/api/pricing/"
+            },
+            "model": "qwen2.5:7b"
+          },
+          {
+            "ttft_ms": 2396.194564000325,
+            "duration_ms": 14146.398447001047,
+            "usage": {
+              "input": 1213,
+              "output": 102
+            },
+            "cost": {
+              "usd": 0.000243,
+              "currency": "USD",
+              "date": "2025-01-15",
+              "source": "https://openai.com/api/pricing/"
+            },
+            "model": "qwen2.5:7b"
+          }
+        ]
+      }
+    }
+  ],
+  "ts": 1798147612.088035
+}

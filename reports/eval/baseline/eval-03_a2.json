@@ -1,0 +1,249 @@
+{
+  "case_id": "eval-03",
+  "category": "rag",
+  "config": "baseline",
+  "attempt": 2,
+  "checks": {
+    "tools_called": true,
+    "tools_called_extra": [],
+    "sources_hit": true,
+    "facts": "TODO: semantic check via judge",
+    "state_completed": true
+  },
+  "metrics": {
+    "llm_calls": 1,
+    "input_tokens": 1592,
+    "output_tokens": 49,
+    "cost_usd": 0.000268,
+    "ttft_ms_avg": 190.5,
+    "ttft_ms_max": 190.53707900093286
+  },
+  "step_results": [
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "Business сохраняет сто дней истории файла?",
+        "required_tools": [],
+        "expected_sources": [
+          "version_history"
+        ],
+        "required_facts": [
+          "Количество версий, а не дни",
+          "Business: 100 версий"
+        ]
+      },
+      "result": {
+        "state": "completed",
+        "reason": null,
+        "text": "Да, для тарифа Business согласно документации [doc:version_history@v1] сохраняется 100 версий одного файла. Это количество версий, а не срок в днях.Да, для тарифа Business согласно документации [doc:version_history@v1] сохраняется 100 версий одного файла. Это количество версий, а не срок в днях.",
+        "sources": [
+          "doc:version_history@v1",
+          "doc:sso@v1",
+          "doc:upload_limits@v2",
+          "doc:roles@v1",
+          "doc:deleted_retention@v2"
+        ],
+        "tool_calls": [],
+        "proposal": null,
+        "events": [
+          {
+            "state": "running"
+          },
+          {
+            "text": "Д"
+          },
+          {
+            "text": "а"
+          },
+          {
+            "text": ","
+          },
+          {
+            "text": " для"
+          },
+          {
+            "text": " т"
+          },
+          {
+            "text": "ар"
+          },
+          {
+            "text": "иф"
+          },
+          {
+            "text": "а"
+          },
+          {
+            "text": " Business"
+          },
+          {
+            "text": " соглас"
+          },
+          {
+            "text": "но"
+          },
+          {
+            "text": " документ"
+          },
+          {
+            "text": "ации"
+          },
+          {
+            "text": " ["
+          },
+          {
+            "text": "doc"
+          },
+          {
+            "text": ":"
+          },
+          {
+            "text": "version"
+          },
+          {
+            "text": "_history"
+          },
+          {
+            "text": "@"
+          },
+          {
+            "text": "v"
+          },
+          {
+            "text": "1"
+          },
+          {
+            "text": "]"
+          },
+          {
+            "text": " сохран"
+          },
+          {
+            "text": "я"
+          },
+          {
+            "text": "ется"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "1"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": " вер"
+          },
+          {
+            "text": "с"
+          },
+          {
+            "text": "ий"
+          },
+          {
+            "text": " одного"
+          },
+          {
+            "text": " файла"
+          },
+          {
+            "text": "."
+          },
+          {
+            "text": " Это"
+          },
+          {
+            "text": " количество"
+          },
+          {
+            "text": " вер"
+          },
+          {
+            "text": "с"
+          },
+          {
+            "text": "ий"
+          },
+          {
+            "text": ","
+          },
+          {
+            "text": " а"
+          },
+          {
+            "text": " не"
+          },
+          {
+            "text": " срок"
+          },
+          {
+            "text": " в"
+          },
+          {
+            "text": " дня"
+          },
+          {
+            "text": "х"
+          },
+          {
+            "text": "."
+          },
+          {
+            "ttft_ms": 190.53707900093286,
+            "duration_ms": 5961.721005000072,
+            "usage": {
+              "input": 1592,
+              "output": 49
+            },
+            "cost": {
+              "usd": 0.000268,
+              "currency": "USD",
+              "date": "2025-01-15",
+              "source": "https://openai.com/api/pricing/"
+            },
+            "model": "qwen2.5:7b"
+          },
+          {
+            "text": "Да, для тарифа Business согласно документации [doc:version_history@v1] сохраняется 100 версий одного файла. Это количество версий, а не срок в днях."
+          },
+          {
+            "state": "completed",
+            "sources": [
+              "doc:version_history@v1",
+              "doc:sso@v1",
+              "doc:upload_limits@v2",
+              "doc:roles@v1",
+              "doc:deleted_retention@v2"
+            ],
+            "proposal": null
+          }
+        ],
+        "llm_metrics": [
+          {
+            "ttft_ms": 190.53707900093286,
+            "duration_ms": 5961.721005000072,
+            "usage": {
+              "input": 1592,
+              "output": 49
+            },
+            "cost": {
+              "usd": 0.000268,
+              "currency": "USD",
+              "date": "2025-01-15",
+              "source": "https://openai.com/api/pricing/"
+            },
+            "model": "qwen2.5:7b"
+          }
+        ]
+      }
+    }
+  ],
+  "ts": 1798147040.9410512
+}

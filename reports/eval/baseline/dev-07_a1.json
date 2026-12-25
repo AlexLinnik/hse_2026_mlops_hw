@@ -1,0 +1,47 @@
+{
+  "case_id": "dev-07",
+  "category": "tools",
+  "config": "baseline",
+  "attempt": 1,
+  "checks": {
+    "tools_called": false,
+    "tools_called_extra": [],
+    "sources_hit": true,
+    "facts": "TODO: semantic check via judge",
+    "state_completed": false
+  },
+  "step_results": [
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "Какой у моей организации сейчас тариф?",
+        "required_tools": [
+          "get_account"
+        ],
+        "expected_sources": [],
+        "required_facts": [
+          "Team"
+        ]
+      },
+      "result": {
+        "state": "failed",
+        "text": "",
+        "sources": [],
+        "tool_calls": [],
+        "proposal": null,
+        "events": [
+          {
+            "reason": "dialog_busy",
+            "detail": "dialog alice:s1 busy"
+          },
+          {
+            "state": "failed"
+          }
+        ]
+      }
+    }
+  ],
+  "ts": 1798135415.0078511
+}
